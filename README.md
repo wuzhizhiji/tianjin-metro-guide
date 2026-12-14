@@ -4,9 +4,9 @@
 
 ## 公网访问地址
 
-- **自定义域名（推荐）**：https://metro.kybe.shop/
-- **同站导航首页**：https://kybe.shop/
-- **姐妹篇（天津公交沿线攻略）**：https://bus.kybe.shop/
+- **本站访问地址**：https://wuzhizhiji.github.io/tianjin-metro-guide/
+- **同站导航首页**：https://wuzhizhiji.github.io/kybe-home/
+- **姐妹篇（天津公交沿线攻略）**：https://wuzhizhiji.github.io/tianjin-bus-guide/
 
 ## 收录内容
 
