@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>津门轨交漫游 · 天津地铁沿线吃喝玩乐攻略</title>
+  <meta name="description" content="天津地铁沿线吃喝玩乐交互式攻略：覆盖1/2/3/4/6/7/8/11/9号线共9条核心线路、57个精选站点，一站查看每站重点推荐、地道津味美食、游玩项目与本地避坑贴士。" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="津门轨交漫游 · 天津地铁沿线吃喝玩乐攻略" />
+  <meta property="og:description" content="9条核心线路 · 57精选站点 · 含2026年11月新通8号线 · 逐站看美食、游玩与重点推荐，支持一键收藏行程单。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230f5bd8%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2212%22%20width%3D%2232%22%20height%3D%2234%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M16%2032h32M25%2046l-5%208M39%2046l5%208%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2239%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2239%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E" />
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("tj_metro_theme_v1");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f5f7fb;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --border: #dce3ec;
+      --card-border: #e5eaf2;
+      --foreground: #141a24;
+      --muted-foreground: #586475;
+      --placeholder: #8a95a5;
+      --primary: #0f5bd8;
+      --primary-foreground: #ffffff;
+      --secondary: #eaf1fd;
+      --secondary-foreground: #12408f;
+      --success: #15803d;
+      --warning: #f59e0b;
+      --error: #dc2626;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0d1117;
+      --card: #161b22;
+      --content: #1e2530;
+      --border: #2c3545;
+      --card-border: #252d3b;
+      --foreground: #edf2f7;
+      --muted-foreground: #9aa7b8;
+      --placeholder: #6b788a;
+      --primary: #4c8dff;
+      --primary-foreground: #071326;
+      --secondary: #223047;
+      --secondary-foreground: #dbeafe;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --error: #f87171;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border: 0 solid var(--border);
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input {
+      font-family: inherit;
+      font-size: 100%;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    input[type="search"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="search"]::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    svg { display: block; }
+
+    /* Custom Scrollbars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (min-width: 1024px) {
+      .station-scroll::-webkit-scrollbar { width: 6px; }
+      .station-scroll::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 999px;
+      }
+    }
+
+    /* Typography & Smoothing */
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line-clamp-2 {
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .line-through { text-decoration-line: line-through; }
+
+    /* Semantic Colors */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--content\)\] { background-color: var(--content); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .bg-\[var\(--warning\)\] { background-color: var(--warning); }
+
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-white { color: #ffffff; }
+    .text-\[\#1a1400\] { color: #1a1400; }
+    .placeholder\:text-\[var\(--placeholder\)\]::placeholder { color: var(--placeholder); opacity: 1; }
+    .accent-\[var\(--success\)\] { accent-color: var(--success); }
+
+    /* Borders & Radius & Shadows */
+    .border { border-width: 1px; border-style: solid; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-transparent { border-color: transparent; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+    .shadow-lg { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.22); }
+
+    /* Layout & Sizing */
+    .block { display: block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .left-3 { left: 0.75rem; }
+    .right-2 { right: 0.5rem; }
+    .top-1\/2 { top: 50%; }
+    .left-1\/2 { left: 50%; }
+    .bottom-4 { bottom: 1rem; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .z-50 { z-index: 50; }
+
+    .max-w-7xl { max-width: 80rem; }
+    .max-h-\[68vh\] { max-height: 68vh; }
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[16px\] { min-height: 16px; }
+    .min-w-0 { min-width: 0px; }
+    .min-w-\[20px\] { min-width: 20px; }
+
+    .w-0\.5 { width: 0.125rem; }
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-10 { width: 2.5rem; }
+    .w-full { width: 100%; }
+
+    .h-0\.5 { height: 0.125rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-10 { height: 2.5rem; }
+    .h-fit { height: fit-content; }
+
+    /* Flex & Grid */
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .self-stretch { align-self: stretch; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .col-span-full { grid-column: 1 / -1; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    /* Spacing */
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mx-0\.5 { margin-left: 0.125rem; margin-right: 0.125rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .-mt-3 { margin-top: -0.75rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+
+    .p-0 { padding: 0; }
+    .p-1 { padding: 0.25rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-8 { padding: 2rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-8 { padding-right: 2rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pl-9 { padding-left: 2.25rem; }
+
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    /* Overflow & Interaction */
+    .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .overflow-y-auto { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-not-allowed { cursor: not-allowed; }
+    .opacity-30 { opacity: 0.3; }
+    .opacity-40 { opacity: 0.4; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-80 { opacity: 0.8; }
+    .transition { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
+
+    .hover\:bg-\[var\(--content\)\]:hover { background-color: var(--content); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:border-\[var\(--primary\)\]:focus { border-color: var(--primary); }
+
+    /* Responsive Breakpoints (must follow base rules for proper cascade) */
+    @media (min-width: 640px) {
+      .sm\:w-64 { width: 16rem; }
+      .sm\:w-auto { width: auto; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:block { display: block; }
+      .lg\:hidden { display: none; }
+      .lg\:sticky { position: sticky; }
+      .lg\:top-4 { top: 1rem; }
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-\[310px_minmax\(0\,1fr\)\] { grid-template-columns: 310px minmax(0, 1fr); }
+    }
+
+    @media (min-width: 1280px) {
+      .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+    <!-- Top Header & Compact Controls -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="3" width="14" height="15" rx="3" />
+              <path d="M5 12h14M9 18l-2 3M15 18l2 3M8.5 15h.01M15.5 15h.01" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-xl font-bold tracking-tight truncate">津门轨交漫游 · 天津地铁沿线攻略</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">9 条核心线路 · 57 精选站点 · 含2026年11月新通8号线 · 美食/游玩/重点推荐一站直达</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-64 min-w-0">
+            <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="搜站名 / 锅巴菜 / 五大道 / 看海..."
+              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              aria-label="清空搜索"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="切换主题模式"
+            title="切换浅色/深色主题"
+            class="shrink-0 inline-flex items-center justify-center px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer"
+          >
+            <span id="themeIcon">🌙</span>
+          </button>
+
+          <button
+            id="quickItineraryBtn"
+            type="button"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>行程</span>
+            <span id="itineraryCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav aria-label="视图切换" class="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap pt-1 border-t border-[var(--card-border)]">
+        <button data-view="explore" class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          🚇 沿线逐站逛
+        </button>
+        <button data-view="highlights" class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          ⭐ 重点推荐榜
+        </button>
+        <button data-view="routes" class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          🗺️ 经典串联路线
+        </button>
+        <button data-view="itinerary" class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+          🎒 我的行程单
+        </button>
+      </nav>
+    </header>
+
+    <!-- Search Results Panel -->
+    <section id="searchResultsPanel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="searchResultsTitle" class="text-sm font-bold">搜索结果</h2>
+        <button id="closeSearchBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">收起结果</button>
+      </div>
+      <div id="searchResultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- Main Dynamic View Container -->
+    <main id="mainView"></main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] shadow-lg pointer-events-none"></div>
+  </div>
+
+  <script>
+    const LINES = [
+      {
+        id: "1",
+        name: "1号线",
+        color: "#D92B2B",
+        badgeText: "#FFFFFF",
+        theme: "老城早点 × 百年洋楼经典轴",
+        stationIds: [
+          "honghuli", "xizhan", "xibeijiao", "xinanjiao", "erweilu",
+          "haiguangsi", "anshandao", "yingkoudao", "xiaobailou", "xiawafang", "tucheng"
+        ]
+      },
+      {
+        id: "2",
+        name: "2号线",
+        color: "#D99B00",
+        badgeText: "#1C1400",
+        theme: "古城厢 × 意风区 × 机场直达",
+        stationIds: [
+          "changhonggongyuan", "xinanjiao", "gulou", "dongnanjiao",
+          "jianguodao", "tianjinzhan", "jichang"
+        ]
+      },
+      {
+        id: "3",
+        name: "3号线",
+        color: "#0076C0",
+        badgeText: "#FFFFFF",
+        theme: "海河夜景 × 城市南北中轴",
+        stationIds: [
+          "nanzhan", "hongqinanlu", "zhoudeng", "tianta", "wujiayao",
+          "xikanglu", "yingkoudao", "hepinglu", "jinwangguangchang",
+          "tianjinzhan", "jinshiqiao", "zhongshanlu", "beizhan"
+        ]
+      },
+      {
+        id: "4",
+        name: "4号线南段",
+        color: "#159947",
+        badgeText: "#FFFFFF",
+        theme: "金街繁华 × 金融洋楼短驳",
+        stationIds: ["dongnanjiao", "jinjie", "hepinglu", "xuzhoudao"]
+      },
+      {
+        id: "6",
+        name: "6号线",
+        color: "#A32C7A",
+        badgeText: "#FFFFFF",
+        theme: "公园逛吃 × 文化中心博物馆群",
+        stationIds: [
+          "beininggongyuan", "beizhan", "xizhan", "changhonggongyuan",
+          "anshanxidao", "hongqinanlu", "nancuiping", "shuishangdonglu",
+          "zhongliuyiyuan", "wenhuazhongxin"
+        ]
+      },
+      {
+        id: "7",
+        name: "7号线南段",
+        color: "#B86B27",
+        badgeText: "#FFFFFF",
+        theme: "2025新线 · 老城直达双名校与天塔",
+        stationIds: [
+          "gulou", "fuandajie", "haiguangsi", "tianda",
+          "nanda", "tianta", "zhongliuyiyuan"
+        ]
+      },
+      {
+        id: "8",
+        name: "8号线",
+        color: "#7C3AED",
+        badgeText: "#FFFFFF",
+        theme: "2026.11新贯通 · 无人驾驶直插五大道与双校区",
+        stationIds: [
+          "zhongbei", "lvshuigongyuan", "anshanxidao", "nanfenglu",
+          "tianda", "xikanglu", "chengdudao", "machangdao",
+          "renmingongyuan", "xiawafang", "tucheng", "tiandabeiyang",
+          "nandajinnan", "xianshuiguxi"
+        ]
+      },
+      {
+        id: "11",
+        name: "11号线",
+        color: "#1E4E8C",
+        badgeText: "#FFFFFF",
+        theme: "东西文化新线 · 公园名校直通博物馆",
+        stationIds: [
+          "shuishangxilu", "nanda", "wujiayao", "tonglou",
+          "yingbinguan", "wenhuazhongxin"
+        ]
+      },
+      {
+        id: "9",
+        name: "9号线（津滨轻轨）",
+        color: "#2359B8",
+        badgeText: "#FFFFFF",
+        theme: "海河奔海 · 滨海新区看海专线",
+        stationIds: [
+          "tianjinzhan", "dawangzhuang", "zhigu", "tanggu",
+          "taida", "shiminguangchang", "donghailu"
+        ]
+      }
+    ];
+
+    const STATIONS = {
+      honghuli: {
+        id: "honghuli",
+        name: "洪湖里",
+        district: "红桥区",
+        lines: ["1"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["碳水早点"],
+        tagline: "本地人私藏的早点分流宝藏站，少排队吃出老红桥烟火气",
+        bestTime: "清晨 6:30–9:30",
+        duration: "1.5–2 小时",
+        tags: ["早点", "本地烟火", "社区美食"],
+        highlight: {
+          title: "洪湖里早点街 + 西沽公园北运河漫步",
+          summary: "不想在西北角排长队，可以坐到洪湖里站。早点摊密度同样很高，老豆腐、浆子、大饼夹一切地道又实惠；吃完沿北运河散步进西沽公园。",
+          bestRoute: "1号线洪湖里站下 → 洪湖北路早点铺逛吃 → 步行/骑行约10分钟至西沽公园"
+        },
+        foods: [
+          { name: "洪湖里老味早点铺群", category: "津味早点", price: "人均 ¥12", mustOrder: "老豆腐、锅巴菜、炸糕", desc: "清晨热气腾腾的社区早点档口，大饼夹一切配一碗咸香老豆腐非常扎实。" },
+          { name: "红桥传统清真牛羊肉店", category: "清真熟食", price: "人均 ¥35", mustOrder: "酱牛肉、牛肉烧饼", desc: "红桥区老社区招牌熟食与清真小吃，夹在刚出炉的芝麻烧饼里香气扑鼻。" },
+          { name: "现磨豆浆配豆皮卷圈", category: "街头小吃", price: "人均 ¥10", mustOrder: "起皮浆子、脆炸卷圈", desc: "香脆油皮裹着腐乳香菜豆芽馅，趁热咬开又脆又香，配豆浆正好解腻。" }
+        ],
+        plays: [
+          { name: "西沽公园", ticket: "免费开放", walk: "步行/骑行约12分钟", hours: "全天开放", desc: "坐落于北运河畔的老牌公园，每年春天的桃花堤是天津知名赏花地，平时散步清幽惬意。" },
+          { name: "北运河河岸绿道", ticket: "免费", walk: "出站约10分钟", hours: "全天", desc: "沿着运河水岸慢走或骑共享单车，能感受天津大运河水脉与老城区慢生活。" }
+        ],
+        tip: "早点铺多在 10:30–11:00 前陆续收摊，想吃齐全一定要趁早；周末上午 8 点前到达体验最佳。"
+      },
+      xizhan: {
+        id: "xizhan",
+        name: "西站",
+        district: "红桥区",
+        lines: ["1", "6"],
+        extraTransfers: ["4号线北段"],
+        transferNote: "高铁与1/6/4号线北段枢纽，站内可快速换乘通往全城。",
+        isMustVisit: false,
+        themes: ["百年洋楼"],
+        tagline: "京津冀高铁大枢纽，站前藏着1910年百年哥特式老站房",
+        bestTime: "全天（接驳首选）",
+        duration: "0.5–1.5 小时",
+        tags: ["交通枢纽", "百年建筑", "清真老味"],
+        highlight: {
+          title: "百年天津西站老站房 + 红桥老味津菜",
+          summary: "下高铁别急着走，西站南广场旁保存着清末建成的哥特式砖木结构老火车站楼，曾整体平移保护，拍照非常有历史质感。",
+          bestRoute: "高铁出站 → 站前广场打卡百年老站房 → 乘1号线1站直达西北角吃早点"
+        },
+        foods: [
+          { name: "西青道/复兴路清真老馆", category: "清真津菜", price: "人均 ¥55", mustOrder: "黄焖牛肉、红烧牛舌尾、老爆三", desc: "红桥区向来是清真美食强区，周边老字号牛羊肉菜肴分量扎实、火候老到。" },
+          { name: "站区津门特产铺", category: "伴手礼", price: "人均 ¥30", mustOrder: "桂发祥十八街麻花、果仁张", desc: "返程坐高铁前一站式补齐独立小包装麻花和果仁，方便带上车。" }
+        ],
+        plays: [
+          { name: "天津西站老站房外观", ticket: "免费外拍", walk: "出站步行约5分钟", hours: "全天", desc: "1910年津浦铁路老站房，红砖尖顶钟楼极具欧陆风韵，和现代贝壳状新站房形成奇妙对话。" },
+          { name: "吕祖堂（天津义和团纪念馆）", ticket: "免费（需带证件）", walk: "步行约15分钟", hours: "09:00–16:30（周一闭馆）", desc: "全国重点文保单位，了解近代天津城市风云变迁的小众历史馆。" }
+        ],
+        tip: "从天津西站坐1号线仅1站就是西北角早点街，下高铁正好赶上午前吃一顿正宗津味早点再开启行程。"
+      },
+      xibeijiao: {
+        id: "xibeijiao",
+        name: "西北角",
+        district: "红桥区",
+        lines: ["1"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["碳水早点", "美食老街"],
+        tagline: "天津早餐界天花板！出站即扎进200+商户的碳水烟火宇宙",
+        bestTime: "清晨 6:30–10:00",
+        duration: "2–3 小时",
+        tags: ["早点顶流", "回民风味", "必打卡"],
+        highlight: {
+          title: "西北角特色早点街一站吃遍津门碳水",
+          summary: "出了地铁口就能看到美食导览牌，西马路、铃铛阁、欢庆西胡同纵横交错，锅巴菜、面茶、卷圈、炸糕、煎饼馃子集中度全城第一。",
+          bestRoute: "1号线西北角站C口出 → 沿西马路/铃铛阁胡同边走边吃 → 骑行约1.5km顺逛天津之眼"
+        },
+        foods: [
+          { name: "津味锅巴菜（嘎巴菜）", category: "灵魂早点", price: "¥8–12", mustOrder: "大福来 / 恩庆成 / 正味斋嘎巴菜", desc: "绿豆煎饼切柳条浇上浓香素卤，点上腐乳、麻酱、辣椒油和香菜，咸鲜滑润。" },
+          { name: "双料面茶与豆皮卷圈", category: "经典搭配", price: "¥6–10", mustOrder: "穆记/丁记豆皮卷圈、双料麻酱面茶", desc: "糜子面熬得稠滑，铺两层黑芝麻盐与醇厚麻酱转圈喝；卷圈外皮酥脆，夹进大饼更绝。" },
+          { name: "现炸耳朵眼风味炸糕 & 糕干", category: "甜口小吃", price: "¥3–8", mustOrder: "二姐炸糕、红豆/黑芝麻炸糕、热糕干", desc: "外皮金黄酥脆掰开拉丝不空心，豆沙馅绵密清甜；蒸熟的豆沙/葡萄干糕干松软糯香。" },
+          { name: "绿豆面煎饼馃子", category: "非遗早餐", price: "¥8–12", mustOrder: "双蛋果篦（薄脆）煎饼馃子", desc: "石磨纯绿豆面摊饼，不放火腿生菜，只配现炸油条或果篦、面酱腐乳葱花。" }
+        ],
+        plays: [
+          { name: "西北角美食漫游打卡", ticket: "免费逛吃", walk: "出站即达", hours: "06:00–13:00最旺", desc: "沉浸式感受天津市井早点文化，各色小吃小份分食，2-4人同行能一次性尝遍七八种。" },
+          { name: "红桥清真大寺 & 西北角老巷", ticket: "外观/礼拜区注意着装", walk: "步行5分钟", hours: "日间", desc: "始建于清代的老寺，青砖灰瓦与飞檐雕刻颇具传统韵味。" },
+          { name: "联动打卡：天津之眼摩天轮", ticket: "广场免费 / 登轮约 ¥70", walk: "骑行约8分钟（约1.5km）", hours: "09:30–21:30（周一设备检修上午不开）", desc: "吃饱早点沿着芥园道/大丰路骑车去海河三岔河口，在永乐桥下拍白天清爽视角的天津之眼。" }
+        ],
+        tip: "切忌空腹暴吃油炸与麻酱导致积食，推荐2人买1份分着尝；热门煎饼摊可自带两颗鸡蛋排队，10点后许多早点铺售罄打烊。"
+      },
+      xinanjiao: {
+        id: "xinanjiao",
+        name: "西南角",
+        district: "南开区",
+        lines: ["1", "2"],
+        extraTransfers: [],
+        transferNote: "1号线与2号线十字换乘枢纽，老城厢与海光寺方向的转折点。",
+        isMustVisit: false,
+        themes: ["美食老街"],
+        tagline: "1/2号线便捷换乘站，连结西北角早点与鼓楼老城厢",
+        bestTime: "全天适宜",
+        duration: "1 小时",
+        tags: ["1/2换乘", "商圈", "老城西门"],
+        highlight: {
+          title: "1号线转2号线进入鼓楼古文化街的关键换乘点",
+          summary: "在西北角吃完早点后，坐1号线一站到西南角即可无缝换乘2号线前往鼓楼、东南角古文化街和意风区。",
+          bestRoute: "西北角坐1号线1站到西南角 → 换2号线1站到鼓楼或2站到东南角"
+        },
+        foods: [
+          { name: "老城西门周边小馆", category: "家常津菜", price: "人均 ¥45", mustOrder: "八珍豆腐、独面筋、熘肝尖", desc: "居民区周边实惠地道的天津家常炒菜，锅气足、下饭稳妥。" },
+          { name: "天佑城商圈轻餐茶饮", category: "休闲餐饮", price: "人均 ¥30", mustOrder: "天津本土咖啡、甜品简餐", desc: "地铁直连商场，炎夏或寒冬适合临时吹空调歇脚喝咖啡。" }
+        ],
+        plays: [
+          { name: "南开老城西门历史街区散步", ticket: "免费", walk: "步行约8分钟", hours: "全天", desc: "沿南马路向东步行即可切入鼓楼西街，感受老天津四方城轮廓。" },
+          { name: "天佑城休闲购物", ticket: "免费入场", walk: "出站直连", hours: "10:00–22:00", desc: "便捷的地铁上盖商业综合体，适合补给或中转休憩。" }
+        ],
+        tip: "从西北角去鼓楼/古文化街，千万别傻傻走冤枉路，坐1号线到西南角换2号线只要几分钟，省力又准时。"
+      },
+      erweilu: {
+        id: "erweilu",
+        name: "二纬路",
+        district: "南开区",
+        lines: ["1"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["美食老街"],
+        tagline: "老南开烟火腹地，紧邻南市与南开二马路社区老店",
+        bestTime: "午后至傍晚",
+        duration: "1.5 小时",
+        tags: ["老南开", "社区美食", "近南市"],
+        highlight: {
+          title: "穿行老南开街巷，避开人潮直达南市与大悦城南侧",
+          summary: "二纬路保留了不少南开区老房子与街边食肆，无论是喝碗羊汤还是切入南门外大街都非常顺路。",
+          bestRoute: "1号线二纬路站出 → 沿南开二马路/三纬路觅食 → 步行至南开大悦城或南市"
+        },
+        foods: [
+          { name: "老味烧饼夹里脊 & 羊汤", category: "街头热食", price: "人均 ¥18", mustOrder: "炸里脊夹酥烧饼、热羊杂汤", desc: "街头现炸里脊刷甜面酱配芝麻热烧饼，冬天来一碗羊汤全身暖透。" },
+          { name: "社区传统津味面馆", category: "老天津面食", price: "人均 ¥22", mustOrder: "三鲜打卤面、西红柿鸡蛋捞面", desc: "天津人“过生日、接风洗尘”离不开的捞面文化，卤子浓稠鲜香。" }
+        ],
+        plays: [
+          { name: "南开大悦城南区闲逛", ticket: "免费", walk: "步行约10分钟", hours: "10:00–22:00", desc: "室内主题街区丰富，适合逛文创店、看电影、吃正餐。" },
+          { name: "老南开里巷City Walk", ticket: "免费", walk: "出站即达", hours: "日间", desc: "老居民楼、街心公园与老式理发店交织出最真实的天津生活切片。" }
+        ],
+        tip: "如果要直接逛大悦城与鼓楼，坐2号线鼓楼站会更近；二纬路更适合顺路吃南开社区小馆。"
+      },
+      haiguangsi: {
+        id: "haiguangsi",
+        name: "海光寺",
+        district: "和平区 / 南开区",
+        lines: ["1", "7"],
+        extraTransfers: [],
+        transferNote: "1号线与7号线在此站可实现出站换乘，换乘前请注意站内引导标识。",
+        isMustVisit: false,
+        themes: ["美食老街"],
+        tagline: "天津夜宵与学生美食圣地万德庄大街的门户站",
+        bestTime: "傍晚至深夜",
+        duration: "2 小时",
+        tags: ["万德庄夜市", "1/7换乘", "夜宵天堂"],
+        highlight: {
+          title: "万德庄大街夜宵逛吃 + 7号线直通双名校",
+          summary: "海光寺旁边的万德庄大街常年烟火鼎盛，烤冷面、砂锅、韩餐、烧烤、津菜应有尽有；随着7号线南段开通，从这里去天大、南大与天塔只需几站。",
+          bestRoute: "1/7号线海光寺站出 → 步行进万德庄大街觅食夜宵"
+        },
+        foods: [
+          { name: "万德庄大街夜宵排档群", category: "夜宵一条街", price: "人均 ¥35–60", mustOrder: "铁板烤冷面、老式麻辣烫、碳烤串、糖水", desc: "本地大学生与上班族的深夜食堂，从下午四点一直热闹到凌晨。" },
+          { name: "传统铜锅涮羊肉", category: "津味火锅", price: "人均 ¥75", mustOrder: "手切鲜羊肉、糖蒜、麻酱小料", desc: "天津人对铜锅清汤+老式麻酱腐乳韭菜花有着深厚执念，秋冬必吃。" }
+        ],
+        plays: [
+          { name: "万德庄夜市文化体验", ticket: "免费逛吃", walk: "步行约5分钟", hours: "16:00–24:00最热闹", desc: "体验天津市中心最密集、价格最友好的市井夜宵街。" },
+          { name: "南京路/卫津路漫步", ticket: "免费", walk: "出站即达", hours: "全天", desc: "沿卫津路向南即可步行串联天津大学、鞍山道洋楼与天塔方向。" }
+        ],
+        tip: "1号线和7号线在海光寺属于出站换乘，单程票需注意换乘规则，建议刷支付宝/微信乘车码或公交卡进出站更省心。"
+      },
+      anshandao: {
+        id: "anshandao",
+        name: "鞍山道",
+        district: "和平区",
+        lines: ["1"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["百年洋楼", "碳水早点"],
+        tagline: "走进末代皇帝溥仪的静园，看红砖庭院与沉浸戏剧张园",
+        bestTime: "上午至下午",
+        duration: "2.5 小时",
+        tags: ["静园", "张园", "民国洋楼", "必打卡"],
+        highlight: {
+          title: "静园 × 张园民国风云洋楼双绝",
+          summary: "鞍山道原名宫岛街，短短一条街保留着溥仪寓居七年的静园与极具互动感的张园，避开人挤人又能深度读懂近代天津史。",
+          bestRoute: "1号线鞍山道站出 → 先游张园看展/互动 → 步行3分钟到静园喝茶晒太阳"
+        },
+        foods: [
+          { name: "陕西路老式津菜馆", category: "老牌津菜", price: "人均 ¥55", mustOrder: "黑蒜子牛肉粒、老爆三、八珍豆腐", desc: "藏在鞍山道与陕西路交叉口的老味道餐厅，本地食客常年排队，菜量实在。" },
+          { name: "静园周边咖啡 & 老味早点", category: "下午茶/小吃", price: "人均 ¥28", mustOrder: "海盐手冲咖啡、芝麻酥烧饼", desc: "红砖院落外有不少风格克制的独立咖啡店，适合逛完展坐下来休息。" }
+        ],
+        plays: [
+          { name: "静园（溥仪旧居）", ticket: "约 ¥20", walk: "步行约5分钟", hours: "09:00–17:30（周一闭馆）", desc: "西班牙风格砖木小楼配开阔庭院，展览详实还原当年生活场景，拍照很有电影感。" },
+          { name: "张园（天津记忆沉浸展）", ticket: "免费参观基础展 / 演出需购票", walk: "步行约3分钟", hours: "09:00–17:00（周一闭馆）", desc: "曾为清末将军张彪私邸，孙中山等名人曾下榻于此，常有实景光影与沉浸式戏剧。" },
+          { name: "段祺瑞旧居外景与周边街区", ticket: "外观免费", walk: "步行约5分钟", hours: "全天", desc: "和平区鞍山道与多伦道交错处老房子密度极高，适合慢节奏胶片风扫街。" }
+        ],
+        tip: "静园和张园大多周一闭馆，安排行程时尽量避开周一；两处距离极近，建议联游，上午光线拍红砖洋楼最好看。"
+      },
+      yingkoudao: {
+        id: "yingkoudao",
+        name: "营口道",
+        district: "和平区",
+        lines: ["1", "3"],
+        extraTransfers: [],
+        transferNote: "天津最繁忙的核心十字换乘站（1↔3），去西开教堂、滨江道选这里。",
+        isMustVisit: true,
+        themes: ["百年洋楼", "美食老街"],
+        tagline: "西开教堂绿圆顶下听钟声，转身步入最繁华的滨江道",
+        bestTime: "全天（下午至晚间最热闹）",
+        duration: "2.5–3 小时",
+        tags: ["西开教堂", "滨江道", "1/3换乘", "必打卡"],
+        highlight: {
+          title: "华北最大罗马式西开教堂 + 滨江道老牌步行街",
+          summary: "A口出站步行3分钟就是震撼的西开教堂三座绿色大穹顶；另一侧就是百年商业动脉滨江道，新潮商场与老字号美食齐聚。",
+          bestRoute: "营口道站A口出 → 逛西开教堂 → 沿滨江道向东北逛吃至恒隆/辽宁路小吃街"
+        },
+        foods: [
+          { name: "辽宁路小吃街 & 滨江道餐饮", category: "繁华商圈", price: "人均 ¥35–80", mustOrder: "海鲜拼盘、铁板烧烤、老味熏肉大饼", desc: "滨江道侧巷辽宁路汇集超多街头小吃，正餐则可进和平大悦城/恒隆广场选津菜或海鲜。" },
+          { name: "山东路狗不理老店 / 老字号包子", category: "非遗名吃", price: "人均 ¥45–60", mustOrder: "传统鲜肉包、津味三鲜包", desc: "想打卡传统老店可按需尝试，建议点小屉尝鲜即可。" },
+          { name: "祥禾饽饽铺 / 欣乐风味点心", category: "津门糕点", price: "人均 ¥35", mustOrder: "枣泥卷、松仁奶皮酥、贵妃饼", desc: "新中式点心与老式津派点心交相辉映，买来当下午茶或伴手礼都不踩雷。" }
+        ],
+        plays: [
+          { name: "西开天主教堂", ticket: "免费", walk: "A口步行约3分钟", hours: "约 08:30–17:30（请遵守教堂礼仪安静参观）", desc: "建于1916年，红黄花砖外墙与三座绿色铜穹顶极其壮丽，彩绘玻璃窗在晴天午后美轮美奂。" },
+          { name: "滨江道商业步行街", ticket: "免费逛街", walk: "出站即达", hours: "10:00–22:00", desc: "全长两公里多的百年商业街，从西开教堂一直连到劝业场与津湾广场，越夜越繁华。" },
+          { name: "五大道北缘（成都道入口）", ticket: "免费", walk: "C2口步行约10分钟", hours: "全天", desc: "往重庆道、成都道方向走约1公里即可直接切入五大道核心洋楼区。" }
+        ],
+        tip: "进入西开教堂参观请勿大声喧哗、脱帽着装得体，如遇宗教活动请勿打扰或开闪光灯拍照；营口道晚高峰换乘人极多，留足通行时间。"
+      },
+      xiaobailou: {
+        id: "xiaobailou",
+        name: "小白楼",
+        district: "和平区",
+        lines: ["1"],
+        extraTransfers: [],
+        transferNote: "若去4号线徐州道站，可步行约5分钟地面联系，但两站暂无地下换乘通道。",
+        isMustVisit: true,
+        themes: ["百年洋楼"],
+        tagline: "五大道万国洋楼正门户，尝百年起士林西餐、逛英伦庆王府",
+        bestTime: "全天（下午阳光穿树影最佳）",
+        duration: "3–4 小时",
+        tags: ["五大道", "庆王府", "起士林", "必打卡"],
+        highlight: {
+          title: "五大道核心游览区 + 百年起士林与庆王府",
+          summary: "从欧式宫殿造型的小白楼地铁站出来，便是泰安道五大院与五大道入口，上千栋英、法、意、德、西班牙风格小洋楼一步一景。",
+          bestRoute: "1号线小白楼站出 → 打卡小白楼欧式地铁站 & 起士林 → 进五大道游庆王府、大理道、睦南道"
+        },
+        foods: [
+          { name: "起士林大饭店（浙江路店）", category: "百年西餐老字号", price: "人均 ¥130", mustOrder: "奶油烤杂拌、罐焖牛肉、红菜汤", desc: "始创于1901年的天津初代西餐厅，百年历史风味与怀旧餐桌氛围感拉满。" },
+          { name: "成桂西餐厅（河北路）", category: "老牌法式西餐", price: "人均 ¥150", mustOrder: "黑椒牛排、芝士焗蜗牛、酥皮汤", desc: "藏身五大道老洋楼里的老牌西餐，老天津人过纪念日的浪漫选址。" },
+          { name: "五大道庭院咖啡 & 津菜", category: "洋楼下午茶/津菜", price: "人均 ¥45–80", mustOrder: "特调咖啡、老爆三、罾蹦鲤鱼", desc: "重庆道、常德道分布着许多独栋花园咖啡和桂园等知名津菜馆。" }
+        ],
+        plays: [
+          { name: "五大道文化旅游区（大理道/睦南道/重庆道）", ticket: "街区免费（部分名人旧居收费）", walk: "出站步行约5–10分钟", hours: "全天开放", desc: "“万国建筑博览会”核心段，春赏海棠（大理道）、秋看银杏金叶，建议步行或骑单车慢游。" },
+          { name: "庆王府", ticket: "门票约 ¥25–40", walk: "步行约10分钟", hours: "09:00–17:30", desc: "清末庆亲王载振旧居，中西合璧庭院极精致，中庭玻璃花房与旋转楼梯拍照超绝。" },
+          { name: "泰安道五大院 & 解放北路金融街", ticket: "免费街区", walk: "出站步行3分钟", hours: "全天", desc: "纯正英式红砖建筑与欧式拱廊，曾有“东方华尔街”之称，人少适合出大片。" }
+        ],
+        tip: "五大道马车观光按位收费且路线固定，更推荐用“步行+共享单车”穿行大理道和睦南道，随时停下来拍洋楼光影最自由！"
+      },
+      xiawafang: {
+        id: "xiawafang",
+        name: "下瓦房",
+        district: "河西区",
+        lines: ["1", "8"],
+        extraTransfers: ["5号线"],
+        transferNote: "1、5、8号线三线换乘大站，8号线站台深达地下38米，站内通道换乘。",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "海河下游南岸静谧节点，逛百年人民公园、看德式别墅群",
+        bestTime: "下午至傍晚",
+        duration: "1.5–2 小时",
+        tags: ["1/5换乘", "人民公园", "海河岸"],
+        highlight: {
+          title: "天津人民公园清幽游园 + 海河德式风情别墅漫步",
+          summary: "紧邻原德租界南端，既能逛百年私家园林改建的人民公园，又能沿着海河欣赏11幢复古德式别墅与夜色下的直沽桥。",
+          bestRoute: "1号线/5号线下瓦房站出 → 人民公园逛园 → 步行至海河西岸看夜景"
+        },
+        foods: [
+          { name: "下瓦房大沽南路地道津菜", category: "本地老店", price: "人均 ¥50", mustOrder: "干煸鱿鱼须、独面筋、醋溜木须", desc: "避开旅游区高溢价，河西本地居民常吃的家常津菜馆味道正、价格实在。" },
+          { name: "海河英迪格德式餐厅/啤酒屋", category: "异域西餐", price: "人均 ¥160", mustOrder: "德式烤猪肘、精酿白啤", desc: "坐在原德式花园别墅内享用德系大餐与精酿，仪式感满满。" }
+        ],
+        plays: [
+          { name: "天津人民公园", ticket: "免费", walk: "步行约6分钟", hours: "06:00–21:30", desc: "清代盐商“荣园”旧址，园内湖水亭阁错落，老天津人吹笛、打太极的松弛去处。" },
+          { name: "海河中下游夜景漫步", ticket: "免费", walk: "步行约8分钟", hours: "全天（亮灯至22:30左右）", desc: "从刘庄桥沿河走向直沽桥，视野开阔不拥挤，倒影如画。" }
+        ],
+        tip: "人民公园南门附近及大沽南路餐饮选择多，从这里坐5号线两站即可抵达文化中心博物馆群。"
+      },
+      changhonggongyuan: {
+        id: "changhonggongyuan",
+        name: "长虹公园",
+        district: "南开区",
+        lines: ["2", "6"],
+        extraTransfers: [],
+        transferNote: "2号线与6号线换乘站，去西湖道美食街、动物园或鼓楼都很方便。",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "城西绿肺大公园，四季赏花打卡、本地生活节奏满满",
+        bestTime: "上午或傍晚",
+        duration: "1.5 小时",
+        tags: ["2/6换乘", "免费公园", "社区美味"],
+        highlight: {
+          title: "长虹生态园赏荷观花 + 2/6号线快捷换乘",
+          summary: "南开区西部的超大开放式公园，春天碧桃迎春、夏天满池荷花，出站就是满满生活气息的老南开美食圈。",
+          bestRoute: "2/6号线长虹公园站出 → 公园环湖漫步 → 沿黄河道/红旗路寻味老馆子"
+        },
+        foods: [
+          { name: "黄河道老牌拉面 & 烧烤", category: "市井小吃", price: "人均 ¥25", mustOrder: "大块牛肉拉面、老味麻酱烧饼、烤羊排", desc: "城西本地人晚饭聚餐地，汤头醇厚、面条筋道。" },
+          { name: "正宗天津老味炸鸡/熟食店", category: "街头解馋", price: "人均 ¥20", mustOrder: "老式炸鸡腿、五香酱鸭货", desc: "居民区楼下的宝藏炸鸡与卤味档口，买一袋边逛公园边吃。" }
+        ],
+        plays: [
+          { name: "长虹生态园（长虹公园）", ticket: "免费", walk: "出站直达", hours: "全天开放", desc: "湖面开阔，夏季大面积荷花盛开，秋天银杏金黄，是本地市民日常休闲好去处。" },
+          { name: "6号线快速南下接驳", ticket: "地铁按程计费", walk: "站内换乘", hours: "运营时间内", desc: "由此乘6号线南下3站即达鞍山西道（西湖道美食街），继续向南直达水上公园与文化中心。" }
+        ],
+        tip: "若从机场坐2号线进城想去水上公园或西湖道美食街，在此站换乘6号线比去市区绕行更快。"
+      },
+      gulou: {
+        id: "gulou",
+        name: "鼓楼",
+        district: "南开区 / 和平区",
+        lines: ["2", "7"],
+        extraTransfers: [],
+        transferNote: "2号线与2025年新开通的7号线南段在此换乘，7号线站厅融入了老城印象设计。",
+        isMustVisit: true,
+        themes: ["碳水早点", "免费场馆", "美食老街"],
+        tagline: "先有鼓楼后有天津卫，老城厢文化、戏楼与南市美食交汇原点",
+        bestTime: "全天（下午逛馆、晚上看灯）",
+        duration: "2.5–3 小时",
+        tags: ["老城厢", "广东会馆", "2/7换乘", "必打卡"],
+        highlight: {
+          title: "天津鼓楼文化街区 × 百年戏楼广东会馆",
+          summary: "明代老城墙中心所在，十字街区串联鼓楼、广东会馆（天津戏剧博物馆）、文庙与老城博物馆，向南走路几分钟就能逛吃南市食品街与大悦城。",
+          bestRoute: "2/7号线鼓楼站出 → 打卡鼓楼广场 → 逛广东会馆 & 文庙 → 步行吃老城小吃"
+        },
+        foods: [
+          { name: "耳朵眼炸糕（老城门店）", category: "天津三绝", price: "¥5–10", mustOrder: "现炸红豆沙炸糕、紫薯炸糕", desc: "金黄酥脆的表皮配上软糯黏牙的糯米层与细腻豆沙馅，趁刚出锅吃最香。" },
+          { name: "茶汤李 / 老城厢传统小吃", category: "老字号茶汤", price: "¥15–25", mustOrder: "大铜壶冲龙嘴茶汤、藕粉、杏仁茶", desc: "看老师傅抡起巨型铜壶冲出一碗红糖青丝玫瑰果脯香浓茶汤，好看又暖胃。" },
+          { name: "鼓楼周边老牌天津菜馆", category: "传统津菜", price: "人均 ¥60", mustOrder: "罾蹦鲤鱼、老爆三、锅塌里脊", desc: "鼓楼东街及南市周边有不少经营多年的老牌饭庄，地道津味菜品齐全。" }
+        ],
+        plays: [
+          { name: "天津鼓楼 & 鼓楼商业街", ticket: "广场免费 / 登楼以现场公示为准", walk: "出站步行约5分钟", hours: "全天（夜景亮灯约19:00后）", desc: "四面古建筑飞檐斗拱，晚上亮灯时格外大气，街区遍布文创、泥人、鼻烟壶等老手艺铺。" },
+          { name: "广东会馆（天津戏剧博物馆）", ticket: "约 ¥15–20（看戏另计）", walk: "步行约5分钟", hours: "09:00–17:00（周一闭馆）", desc: "清末建造的超精致大戏楼，全木质藻井无需一钉一铆，梅兰芳曾在此登台，现常设相声曲艺演出。" },
+          { name: "天津文庙博物馆 & 老城博物馆", ticket: "免费或低价（周一闭馆）", walk: "步行约6–8分钟", hours: "09:00–16:30", desc: "保存完好的明清府学与老天津四合院民居，闹市中的文化静土。" },
+          { name: "南开大悦城", ticket: "免费入场", walk: "D口直连", hours: "10:00–22:00", desc: "出站就能钻进大悦城吹空调吃网红餐，顶楼5号车库文艺街区也很好逛。" }
+        ],
+        tip: "从鼓楼去古文化街其实走路10来分钟或坐2号线1站到东南角，千万别打黑车；馆类景点记得避开周一。"
+      },
+      dongnanjiao: {
+        id: "dongnanjiao",
+        name: "东南角",
+        district: "南开区",
+        lines: ["2", "4"],
+        extraTransfers: [],
+        transferNote: "2号线与4号线南段换乘站，是去古文化街和天后宫的最近地铁站。",
+        isMustVisit: true,
+        themes: ["碳水早点", "海河夜景", "美食老街"],
+        tagline: "下车走5分钟即入5A古文化街，听相声、拜天后宫、品津味老字号",
+        bestTime: "上午逛民俗 / 傍晚连海河",
+        duration: "2–3 小时",
+        tags: ["古文化街", "天后宫", "听相声", "必打卡"],
+        highlight: {
+          title: "古文化街（津门故里）一站收齐非遗与相声茶馆",
+          summary: "600年历史的天后宫与津门故里牌坊就在此站旁。逛泥人张、杨柳青年画，进茶馆点一壶大碗茶听原汁原味津味相声，最有老天津味道。",
+          bestRoute: "2/4号线东南角站出 → 走通北路进古文化街 → 天后宫 → 沿海河西岸散步"
+        },
+        foods: [
+          { name: "桂发祥十八街麻花（古文化街店）", category: "天津三绝", price: "¥20–60", mustOrder: "现炸什锦麻花、礼盒装酥麻花", desc: "夹着冰糖、瓜条、青梅、芝麻等丰富馅料，香酥不腻，存放时间长。" },
+          { name: "大福来 / 古文化街传统早点茶点", category: "老字号小吃", price: "¥10–25", mustOrder: "熟梨糕、锅巴菜、炸糕、龙嘴茶汤", desc: "边逛边吃一口一个的彩色果酱熟梨糕（蒸糕），孩子和大人都爱。" },
+          { name: "古文化街张记果仁 & 崩豆张", category: "传统零嘴", price: "¥15–30", mustOrder: "琥珀核桃、奶油五香瓜子、酥脆崩豆", desc: "老天津人茶余饭后听相声时的绝佳零嘴，多种口味可先试吃再称重。" }
+        ],
+        plays: [
+          { name: "古文化街旅游区（5A级）", ticket: "街区免费", walk: "步行约5–7分钟", hours: "全天（商铺约 09:00–20:00）", desc: "津门民俗大观园，南北牌楼气派十足，遍布杨柳青年画、泥人张、风筝魏等非遗老店。" },
+          { name: "天后宫（天津民俗博物馆）", ticket: "约 ¥10–20（淡旺季微调）", walk: "街区核心位置", hours: "09:00–17:00（周一闭馆）", desc: "始建于元代、中国三大妈祖庙之一，“先有娘娘宫，后有天津卫”，极具历史分量。" },
+          { name: "名流茶馆 / 谦祥益相声演出", ticket: "门票约 ¥60–120", walk: "古文化街内", hours: "下午场/晚场（提前预约）", desc: "来天津必听一场茶馆相声！包袱密集互动强，瓜子清茶配爆笑两小时。" }
+        ],
+        tip: "古文化街内买麻花、果仁、泥人张请认准官方老字号门店，慎买路边低价散装无牌伴手礼。"
+      },
+      jianguodao: {
+        id: "jianguodao",
+        name: "建国道意风区",
+        district: "河北区",
+        lines: ["2"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["百年洋楼", "海河夜景"],
+        tagline: "亚洲唯一完整保留的意式风情建筑群，梁启超曹禺故居在此",
+        bestTime: "下午 15:00 至夜晚亮灯",
+        duration: "2–3 小时",
+        tags: ["意风区", "梁启超故居", "浪漫西餐", "必打卡"],
+        highlight: {
+          title: "马可波罗广场浪漫洋楼群 + 名人故居与海河接驳",
+          summary: "出站即见暖黄色罗马柱与巴洛克屋顶，两百余栋意式小洋楼错落排开。白天逛梁启超饮冰室、曹禺故居，傍晚在露天音乐餐吧吹风，走两步就是海河进步桥。",
+          bestRoute: "2号线建国道意风区站B口出 → 意风区中心广场 → 梁启超故居 → 步行向海河走至世纪钟"
+        },
+        foods: [
+          { name: "Maison FLO 福楼（光复道37号）", category: "百年洋楼法餐", price: "人均 ¥260+", mustOrder: "法式煎鹅肝、勃艮第红酒牛肉、焦糖布丁", desc: "百年历史洋楼内的经典法餐，氛围华贵典雅，周末晚间常有现场钢琴演奏。" },
+          { name: "Venezia Club 威尼斯意餐 & 啤酒坊", category: "意式/德式西餐", price: "人均 ¥130–180", mustOrder: "意式手工窑炉披萨、肉酱千层面、德式香肠拼盘", desc: "坐落于自由道、光复道洋楼露台，傍晚配合街头爵士乐极具度假感。" },
+          { name: "意式手工Gelato & 街边咖啡", category: "甜品小食", price: "¥25–40", mustOrder: "开心果/提拉米苏口味意式冰淇淋", desc: "沿着马可波罗广场走一走，手握甜筒拍照打卡非常出片。" }
+        ],
+        plays: [
+          { name: "天津意式风情区（马可波罗广场）", ticket: "街区免费", walk: "B口出步行约3分钟", hours: "全天开放", desc: "马可波罗纪念碑与和平女神雕塑为中心，红顶黄墙建筑随手一拍都是欧洲电影画面。" },
+          { name: "梁启超纪念馆（饮冰室）", ticket: "约 ¥10–15", walk: "民族路44号（步行5分钟）", hours: "09:00–16:30（周一闭馆）", desc: "由两层意式住宅与独栋“饮冰室”书斋组成，原汁原味呈现梁公学术与家风史迹。" },
+          { name: "曹禺故居纪念馆 & 钟书阁", ticket: "免费或部分购票", walk: "步行约5分钟", hours: "09:30–17:30", desc: "走进《雷雨》作者曾经生活过的院落，顺便逛逛紧邻的魔幻书店钟书阁拍旋转书架。" }
+        ],
+        tip: "意风区夜晚灯光20:00左右最璀璨，建议16:30先逛故居趁日光拍照，18:30吃饭后直奔海河北安桥或世纪钟看夜景。"
+      },
+      tianjinzhan: {
+        id: "tianjinzhan",
+        name: "天津站",
+        district: "河东区 / 河北区",
+        lines: ["2", "3", "9"],
+        extraTransfers: [],
+        transferNote: "2/3/9号线三线大枢纽！通往滨海国际机场(2)、市区南北(3)与滨海新区看海(9)。",
+        isMustVisit: true,
+        themes: ["海河夜景"],
+        tagline: "海河核心地标枢纽！出站直面解放桥与世纪钟，乘游船或9号线去海边",
+        bestTime: "傍晚日落至夜间 21:30",
+        duration: "1.5–2 小时",
+        tags: ["海河夜景", "世纪钟", "解放桥", "三线枢纽", "必打卡"],
+        highlight: {
+          title: "世纪钟 × 解放桥 × 海河夜景C位机位",
+          summary: "全国最美火车站广场之一！出南广场抬眼就是转动的世纪钟与百年钢铁解放桥，对岸则是亮灯辉煌的津湾广场欧式楼群。",
+          bestRoute: "2/3/9号线天津站下 → 南广场拍世纪钟 → 走解放桥至对岸津湾广场"
+        },
+        foods: [
+          { name: "新广路/后广场实惠津菜馆", category: "地道中餐", price: "人均 ¥55", mustOrder: "老爆三、红烧牛窝骨、醋溜木须", desc: "相比南广场旅游餐饮，往后广场或大王庄走两步的小馆价格实惠、本地人多。" },
+          { name: "津湾沿河景观咖啡与简餐", category: "景观餐饮", price: "人均 ¥60", mustOrder: "海河夜景色拉、手冲咖啡、精酿", desc: "过解放桥对面一排沿河玻璃房餐厅，正对天津站与世纪钟全景。" }
+        ],
+        plays: [
+          { name: "天津世纪钟广场", ticket: "免费", walk: "南广场出站即达", hours: "全天（夜晚整点报时与灯光极美）", desc: "千禧年建成的巨型全金属机械时钟，十二星座浮雕与齿轮构图震撼，必打卡地标。" },
+          { name: "海河解放桥", ticket: "免费步行", walk: "南广场前行2分钟", hours: "全天", desc: "百年可开启式钢铁桁架桥（原万国桥），节假日有时上演罕见的“开桥仪式”。" },
+          { name: "海河游船（天津站码头）", ticket: "日景约 ¥80 / 夜景约 ¥100", walk: "世纪钟旁沿河码头", hours: "白天及夜间多班次（建议提前预约夜游）", desc: "约50分钟乘船串联解放桥、意风区、狮子林桥直至天津之眼，躺看津门两岸流光溢彩。" }
+        ],
+        tip: "海河夜游船票节假日极紧俏，建议提前一天在官方小程序买“19:30–20:30黄金夜游场”；坐9号线去滨海新区务必从这里乘车。"
+      },
+      jichang: {
+        id: "jichang",
+        name: "滨海国际机场",
+        district: "东丽区",
+        lines: ["2"],
+        extraTransfers: [],
+        transferNote: "2号线东端起点站，地下通道直连航站楼出发与到达大厅。",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "风筝造型现代化航空门户，坐2号线40分钟直抵市区鼓楼",
+        bestTime: "航班前后",
+        duration: "0.5–1 小时",
+        tags: ["机场直达", "交通门户", "伴手礼"],
+        highlight: {
+          title: "零换乘直达市中心的便捷机场地铁线",
+          summary: "无需打车排长队，出航站楼下楼直接坐2号线，一路直达天津站（约26分钟）、建国道意风区与鼓楼。",
+          bestRoute: "航站楼B1地铁口 → 乘2号线曹庄方向直达天津站或鼓楼"
+        },
+        foods: [
+          { name: "航站楼天津老字号伴手礼店", category: "临行采购", price: "人均 ¥40–80", mustOrder: "十八街麻花小礼盒、祥禾点心、泥人张文创", desc: "出发厅安检前及候机区内设有官方老字号专柜，忘记买特产也能轻松补救。" },
+          { name: "航站楼连锁餐饮区", category: "快速简餐", price: "人均 ¥35–55", mustOrder: "津味包子、牛肉面套餐", desc: "候机时快捷垫肚子的稳妥选择。" }
+        ],
+        plays: [
+          { name: "“风筝”造型航站楼建筑打卡", ticket: "免费", walk: "出站直达", hours: "24小时", desc: "灵感源自天津民间传统风筝的巨型玻璃幕墙穹顶，白天采光极佳。" },
+          { name: "高效转乘2号线进城", ticket: "地铁 ¥4–6", walk: "无缝衔接", hours: "约 06:00–22:30", desc: "票价实惠不堵车，直接避开高峰地面拥堵。" }
+        ],
+        tip: "夜班晚点航班若超过地铁末班（约22:30左右），需在航站楼桥下乘坐机场巴士或打网约车进城。"
+      },
+      nanzhan: {
+        id: "nanzhan",
+        name: "南站",
+        district: "西青区",
+        lines: ["3"],
+        extraTransfers: [],
+        transferNote: "无缝连接京沪高铁天津南站，乘3号线一路北上可直达天塔、五大道、天津站。",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "京沪高铁南部门户，一趟3号线直贯天塔、五大道与津湾",
+        bestTime: "高铁中转时段",
+        duration: "0.5 小时",
+        tags: ["京沪高铁", "交通门户", "3号线起点"],
+        highlight: {
+          title: "高铁直通城市核心观光中轴的始发点",
+          summary: "搭乘京沪高铁抵津（尤其是上海、南京、济南方向）会停靠南站，出站乘3号线不用换乘就能直达周邓纪念馆、天塔、营口道、津湾广场。",
+          bestRoute: "高铁出站 → B口乘3号线小淀方向直入市区"
+        },
+        foods: [
+          { name: "高铁站层热食与津门特产", category: "枢纽简餐", price: "人均 ¥35", mustOrder: "现包水饺、麻花伴手礼", desc: "适合等车或刚下车快速垫垫肚子，进城后再放开吃美食。" },
+          { name: "周边西青社区快捷小馆", category: "简餐", price: "人均 ¥25", mustOrder: "盖饭、热汤面", desc: "出站周边有几家平价快餐，方便赶早班高铁旅客。" }
+        ],
+        plays: [
+          { name: "3号线沿途高架城市风景", ticket: "地铁按程计费", walk: "无缝接驳", hours: "约 06:00–22:40", desc: "南站至高新区一段为高架/地面运行，乘车入城视野开阔。" },
+          { name: "联动社会山文旅港（周边）", ticket: "街区免费", walk: "打车约5分钟", hours: "全天", desc: "靠近南站的民国风情温泉街区与书院，适合候车前小逛。" }
+        ],
+        tip: "天津南站距离市区中心比天津站、天津西站更远一些，进城坐3号线大约需要25–35分钟，规划末班车与高铁时间请留足余量。"
+      },
+      hongqinanlu: {
+        id: "hongqinanlu",
+        name: "红旗南路",
+        district: "南开区",
+        lines: ["3", "6"],
+        extraTransfers: [],
+        transferNote: "3号线与6号线站台垂直换乘，非常省步。",
+        isMustVisit: false,
+        themes: ["美食老街"],
+        tagline: "王顶堤平价烟火江湖，3/6号线换乘站旁吃地道铜锅和烧饼",
+        bestTime: "傍晚至晚餐时段",
+        duration: "1–1.5 小时",
+        tags: ["3/6换乘", "高性价比", "社区老店"],
+        highlight: {
+          title: "城南居民区高性价比老店 + 快速换乘枢纽",
+          summary: "红旗南路背靠王顶堤、迎水道大片老居民区，这里没有景点溢价，全是老南开人吃了很多年的铜锅涮肉、大饼卷肉与麻辣烫。",
+          bestRoute: "3/6号线红旗南路站出 → 迎水道/王顶堤商业街寻味老店"
+        },
+        foods: [
+          { name: "王顶堤铜锅涮肉 & 烤串", category: "夜市/正餐", price: "人均 ¥65", mustOrder: "清汤铜锅鲜切羊肉、麻酱糖饼、炭烤羊排", desc: "老字号清真涮肉密集，冬天推门进去热气腾腾极其惬意。" },
+          { name: "迎水道大饼卷一切", category: "硬核小吃", price: "¥12–18", mustOrder: "酥脆大饼卷炸鸡排/茄夹/藕盒/土豆丝", desc: "天津碳水代表作，一张温热大饼裹满各式炸货和酱料，一个管饱。" }
+        ],
+        plays: [
+          { name: "王顶堤商业街闲逛", ticket: "免费", walk: "步行约5分钟", hours: "全天", desc: "最真实的天津社区日常消费街区，水果炒货干果极其便宜。" },
+          { name: "一站换乘直奔水上公园/动物园", ticket: "地铁按程计费", walk: "站内垂直换乘", hours: "运营时间内", desc: "在此站换6号线南下2站即达南翠屏公园与水上公园东路。" }
+        ],
+        tip: "想买性价比超高的天津干果炒货，可以在王顶堤市场附近逛一圈，价格往往比景区便宜不少。"
+      },
+      zhoudeng: {
+        id: "zhoudeng",
+        name: "周邓纪念馆",
+        district: "南开区",
+        lines: ["3"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["免费场馆"],
+        tagline: "庄严肃穆的伟人纪念殿堂，出站步行即入水上公园北门",
+        bestTime: "上午 09:00–12:00",
+        duration: "2–3 小时",
+        tags: ["红色纪念馆", "免费预约", "连水上公园", "必打卡"],
+        highlight: {
+          title: "周恩来邓颖超纪念馆 × 水上公园北半区联游",
+          summary: "纪念馆建筑宏伟肃穆、史料极丰，还能看到周总理生前乘坐的“西花厅”展区与专机实物；出馆向南走两步就是水上公园翠绿湖岸。",
+          bestRoute: "3号线周邓纪念馆站出 → 参观纪念馆（约1.5小时）→ 南行入水上公园"
+        },
+        foods: [
+          { name: "水上北路老牌津菜与简餐", category: "周边家常", price: "人均 ¥45", mustOrder: "老味木须肉、醋溜苜蓿、糖醋面筋", desc: "水上公园北门斜对面及气象台路一带有很多家常餐馆，参观完顺路吃午饭很省心。" },
+          { name: "公园周边糖炒栗子 & 老冰棍", category: "游园小食", price: "¥10–20", mustOrder: "迁西板栗、老牌海河牛奶/冰棍", desc: "秋冬季沿湖散步拎一袋热乎板栗，满满天津童年回忆。" }
+        ],
+        plays: [
+          { name: "周恩来邓颖超纪念馆", ticket: "免费（须提前公众号实名预约，刷身份证入馆）", walk: "B口出步行约5分钟", hours: "09:00–16:30（周一闭馆）", desc: "全国爱国主义教育示范基地，主体建筑造型典雅，一楼展厅、西花厅专题复原展及室外专机区都值得细看。" },
+          { name: "天津水上公园（北门入园）", ticket: "免费", walk: "纪念馆南侧步行约6分钟", hours: "06:00–21:00", desc: "水上公园湖岛相连，从北门进可以一直向南漫步穿过长桥游览至动物园与南门。" }
+        ],
+        tip: "周邓纪念馆周一例行闭馆，且严禁带打火机等物品入馆、馆内请保持肃穆安静；去之前务必在官方微信提前预约。"
+      },
+      tianta: {
+        id: "tianta",
+        name: "天塔",
+        district: "河西区 / 南开区",
+        lines: ["3", "7"],
+        extraTransfers: [],
+        transferNote: "3号线与7号线在天塔站现阶段多为出站换乘，换乘请留心导引标志。",
+        isMustVisit: true,
+        themes: ["海河夜景"],
+        tagline: "415米天塔湖心矗立，傍晚登高望全城日落与万家灯火",
+        bestTime: "下午 16:30–夜间 20:30（日落蓝调绝美）",
+        duration: "2 小时",
+        tags: ["天塔观景", "天塔旋转餐厅", "3/7换乘", "必打卡"],
+        highlight: {
+          title: "天塔高空观景台 360° 俯瞰天津全景 + 湖畔落日",
+          summary: "曾经的亚洲高塔，耸立于天塔湖心，由栈桥连接陆地。7号线开通后这里也成双线站点；傍晚登塔最赞，能同时看夕阳染红水上公园与城市霓虹亮起。",
+          bestRoute: "3/7号线天塔站出 → 走栈桥过湖进塔登高 → 晚上可步行至鲁能城吃晚饭"
+        },
+        foods: [
+          { name: "天塔高空旋转餐厅", category: "高空景观餐", price: "人均 ¥180–260（含门票优惠套餐）", mustOrder: "高空自助晚餐/景观下午茶", desc: "在两百多米高空每小时缓慢旋转一周，边吃边赏全城夜景，适合约会纪念。" },
+          { name: "气象台路/鲁能城商业餐饮", category: "大众聚餐", price: "人均 ¥55–80", mustOrder: "新派津菜、西北菜、火锅烤肉", desc: "紧邻的鲁能城购物中心地下及楼上餐饮选择多，价格比高空餐厅亲民。" }
+        ],
+        plays: [
+          { name: "天津广播电视塔（天塔）观光", ticket: "登塔门票约 ¥50–60（含不同层套票）", walk: "B口出步行约5分钟", hours: "09:00–21:30", desc: "坐高速电梯几十秒直上253米瞭望厅，天气通透时可以清楚看到水上公园、海河弯道与五大道红顶。" },
+          { name: "天塔湖环湖晚风散步", ticket: "免费", walk: "塔下湖畔", hours: "全天", desc: "不想花钱登塔也能在天塔湖边找个角度拍天塔全身与水中对称倒影，夜拍超赞。" }
+        ],
+        tip: "想看日落和亮灯双重景色，建议提前查好当天日落时间，提前40分钟买票登塔；大风或雾霾天能见度低时不建议登塔。"
+      },
+      wujiayao: {
+        id: "wujiayao",
+        name: "吴家窑",
+        district: "河西区 / 和平区",
+        lines: ["3", "11"],
+        extraTransfers: [],
+        transferNote: "3号线与2024年底全通的11号线换乘站，去八里台或文化中心极顺滑。",
+        isMustVisit: false,
+        themes: ["百年洋楼"],
+        tagline: "3/11号线交汇点，拐个弯走进天津外国语大学百年欧式校园",
+        bestTime: "上午至午后",
+        duration: "1.5 小时",
+        tags: ["3/11换乘", "天外钟楼", "马场道洋楼"],
+        highlight: {
+          title: "打卡电影感十足的马场道洋楼街与外大钟楼",
+          summary: "吴家窑坐落在五大道南侧的马场道沿线，游人比小白楼少得多，绿荫掩映着老学校与古洋楼，极适合安静拍照散步。",
+          bestRoute: "3/11号线吴家窑站出 → 沿马场道向东看天津外国语大学主楼 → 穿入五大道"
+        },
+        foods: [
+          { name: "气象台路老味面馆 & 家常馆", category: "街头实惠", price: "人均 ¥30", mustOrder: "牛腩面、手擀炸酱面、麻酱素什锦", desc: "附近居民与师生经常光顾的平价老店，简朴干净。" },
+          { name: "马场道洋楼轻食咖啡", category: "复古咖啡馆", price: "人均 ¥40", mustOrder: "脏脏咖啡、提拉米苏", desc: "藏身洋楼门脸下的小众咖啡馆，窗边发呆很舒服。" }
+        ],
+        plays: [
+          { name: "天津外国语大学（马场道校区）外围与北疆博物院", ticket: "校园视开放政策 / 北疆博物院预约", walk: "沿马场道步行约8–10分钟", hours: "09:00–16:30（周一闭馆）", desc: "前身为工商学院的哥特式与巴洛克混搭钟楼（多部影视剧取景地），校园内的北疆博物院藏品极其珍稀。" },
+          { name: "五大道马场道漫步", ticket: "免费", walk: "出站向北即入", hours: "全天", desc: "五大道最南端最宽阔的一条大道，两边老树参天、洋楼巍峨。" }
+        ],
+        tip: "北疆博物院隐藏在天津外国语大学内部，需提前关注其官方预约通道与开放提示。"
+      },
+      xikanglu: {
+        id: "xikanglu",
+        name: "西康路",
+        district: "和平区",
+        lines: ["3", "8"],
+        extraTransfers: [],
+        transferNote: "3号线与8号线通道换乘，向东一站直达8号线成都道（五大道腹地）。",
+        isMustVisit: true,
+        themes: ["百年洋楼", "美食老街"],
+        tagline: "从五大道西口切入民园广场与先农大院，逛吃最有调性的桂园与咖啡巷",
+        bestTime: "上午至晚间",
+        duration: "2.5–3 小时",
+        tags: ["民园广场", "先农大院", "网红津菜", "必打卡"],
+        highlight: {
+          title: "五大道西翼起点：民园广场 + 先农大院 + 成都道美食巷",
+          summary: "相比营口道与小白楼，从西康路站下车沿成都道进五大道更从容，途经超多独立咖啡馆与老字号名店，直奔民园广场大草坪。",
+          bestRoute: "3号线西康路站B口出 → 沿成都道寻味吃桂园/喝咖啡 → 逛先农大院与民园广场"
+        },
+        foods: [
+          { name: "桂园餐厅（成都道101号）", category: "必吃名店", price: "人均 ¥80", mustOrder: "黑蒜子牛肉粒、八珍豆腐、麻酱菠菜", desc: "五大道人气超高的小洋楼老派津菜馆，黑蒜子牛肉粒外焦里嫩带黑椒回甜，招牌必点。" },
+          { name: "成都道/昆明路独立咖啡与甜品", category: "文艺午茶", price: "人均 ¥40", mustOrder: "开心果巴斯克、特调冰美式", desc: "短短几百米藏了十几家精致咖啡烘焙小店，随性推门进去都很出片。" },
+          { name: "先农大院创意料理与西餐", category: "庭院餐厅", price: "人均 ¥120", mustOrder: "意式手工意面、精酿餐酒", desc: "百年复古庭院内的特色餐馆，适合晚上坐在户外露台小酌聊天。" }
+        ],
+        plays: [
+          { name: "民园广场", ticket: "广场免费", walk: "沿成都道/重庆道步行约10分钟", hours: "全天开放", desc: "1920年英租界体育场改建的欧式下沉草坪广场，周边环绕复古罗马柱廊，常有市集与草坪音乐。" },
+          { name: "先农大院", ticket: "免费街区", walk: "步行约10分钟（河北路与洛阳道交口）", hours: "10:00–22:00", desc: "修旧如旧的英式砖木庭院建筑群，集文创买手店、画廊、精品咖啡于一体。" },
+          { name: "睦南公园 & 成都道街角花园", ticket: "免费", walk: "步行约8分钟", hours: "全天", desc: "每年5月月季盛开时，睦南公园花墙美得宛如莫奈花园。" }
+        ],
+        tip: "桂园餐厅饭点经常排队1小时以上，建议11:00前或16:30早早去取号，或者先扫码取号再去民园广场拍照。"
+      },
+      hepinglu: {
+        id: "hepinglu",
+        name: "和平路",
+        district: "和平区",
+        lines: ["3", "4"],
+        extraTransfers: [],
+        transferNote: "3号线↔4号线目前需出站换乘，持非单程票（乘车码/刷卡）30分钟内换乘享连续计费减1元优惠。",
+        isMustVisit: true,
+        themes: ["百年洋楼", "美食老街"],
+        tagline: "赤峰道打卡梦幻瓷房子与少帅府，出门吃百年桂顺斋与金街小吃",
+        bestTime: "下午至晚间",
+        duration: "2.5 小时",
+        tags: ["瓷房子", "张学良故居", "桂顺斋", "3/4出站换乘", "必打卡"],
+        highlight: {
+          title: "赤峰道双绝：瓷房子 × 张学良故居 + 百年糕点总店",
+          summary: "赤峰道被誉为天津最有故事的小路之一！全网火出圈的满身古瓷片洋楼“瓷房子”与少帅张学良旧居仅几步之遥，外加百年老字号糕点，一站集齐。",
+          bestRoute: "3/4号线和平路站出 → 赤峰道拍瓷房子 & 逛张学良故居 → 步入和平路买桂顺斋"
+        },
+        foods: [
+          { name: "芦庄子桂顺斋（和平路总店）", category: "百年清真糕点", price: "人均 ¥35", mustOrder: "白皮点心（山楂/玫瑰/豆沙）、炉元蛋糕、萨其马", desc: "1924年创立的津城点心老招牌，白皮点心酥掉渣且甜度适中，来天津必买伴手礼。" },
+          { name: "登瀛楼饭庄 / 正阳春烤鸭", category: "老字号津菜", price: "人均 ¥95", mustOrder: "传统八大碗、醋椒鱼、京津烤鸭", desc: "百年津菜老字号名店，想要带长辈吃得体的传统津菜选这里很体面。" },
+          { name: "赤峰道精品咖啡与轻食", category: "街角探店", price: "人均 ¥35", mustOrder: "拿铁、手工贝果", desc: "逛完瓷房子沿着赤峰道走走，树荫下喝杯冰咖歇脚正好。" }
+        ],
+        plays: [
+          { name: "瓷房子", ticket: "门票约 ¥50（外观街道免费拍）", walk: "赤峰道72号（步行约5分钟）", hours: "09:00–17:30/18:00", desc: "张连志先生用7亿多片历代古瓷片、水晶玛瑙贴满整栋法式老洋楼，视觉震撼力极强。" },
+          { name: "张学良故居（少帅府）", ticket: "门票约 ¥45（套票另计）", walk: "赤峰道78号（瓷房子旁）", hours: "09:00–17:30", desc: "还原上世纪20年代少帅与赵四小姐生活风貌的民国洋楼，内部红木楼梯与彩绘天花精美。" },
+          { name: "百年天津劝业场旧址", ticket: "外观/商场免费", walk: "步行约3分钟", hours: "10:00–21:30", desc: "1928年开业的法式地标建筑，华北最早安装箱式电梯的商场，门楼“劝业场”三字苍劲有力。" }
+        ],
+        tip: "瓷房子门前马路不宽且人流量极大，拍全景可以站在斜对面人行道避开杂乱人群；如果只想看外立面奇观，外部免费就能拍得很清楚。"
+      },
+      jinwangguangchang: {
+        id: "jinwangguangchang",
+        name: "津湾广场",
+        district: "和平区",
+        lines: ["3"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["海河夜景", "百年洋楼"],
+        tagline: "海河第一排黄金观景台！拍解放桥与世纪钟同框、听相声逛利顺德",
+        bestTime: "黄昏 17:30 至夜间 22:00",
+        duration: "2 小时",
+        tags: ["海河夜景", "解放桥", "利顺德", "津湾大剧院", "必打卡"],
+        highlight: {
+          title: "海河最美夜景走廊 × 津湾欧式楼群与大剧院",
+          summary: "就在天津站一桥之隔的南岸，夜晚通体亮起暖金色灯光，是看解放桥、世纪钟、河面游船穿梭的最佳视角。",
+          bestRoute: "3号线津湾广场站出 → 沿亲水平台拍对岸天津站夜景 → 走过解放桥或看场大剧院演出"
+        },
+        foods: [
+          { name: "津湾沿河景观餐吧与西餐", category: "景观正餐", price: "人均 ¥120", mustOrder: "碳烤牛排、德国精酿、河景早午餐", desc: "靠河一侧几乎每家餐厅都有一线河景露台，非常适合情侣约会或朋友夜聊。" },
+          { name: "利顺德大饭店下午茶 / 维多利亚西餐", category: "百年奢华", price: "人均 ¥180+", mustOrder: "维多利亚英式三层下午茶", desc: "1863年开业的传奇老饭店，在百年古董氛围里喝一壶正宗红茶配司康。" }
+        ],
+        plays: [
+          { name: "津湾广场夜景漫步", ticket: "免费", walk: "出站即达", hours: "全天（19:00–22:00亮灯极美）", desc: "融合现代与欧陆新古典风貌的建筑群，沿着滨水栈道吹海河晚风超舒爽。" },
+          { name: "津湾大剧院", ticket: "视演出票价而定", walk: "广场中心", hours: "视场次", desc: "时常上演开心麻花舞台剧、高口碑脱口秀及音乐会，夜晚丰富娱乐之选。" },
+          { name: "利顺德大饭店博物馆", ticket: "住客免费 / 参观需购票约 ¥50", walk: "沿着海河步行约6分钟", hours: "09:30–17:00", desc: "保留清代老电梯与末代皇帝用过的古董钢琴，孙中山、梅兰芳、卓别林均曾下榻。" }
+        ],
+        tip: "从津湾广场站往解放桥方向走是夜景最集中段；冬季海河风较大，夜游记得戴上帽子和围巾。"
+      },
+      jinshiqiao: {
+        id: "jinshiqiao",
+        name: "金狮桥",
+        district: "河北区",
+        lines: ["3"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["海河夜景"],
+        tagline: "穿行海河东岸“跳水胜地”狮子林桥，沿河步行直看天津之眼",
+        bestTime: "下午至夜晚",
+        duration: "1.5 小时",
+        tags: ["狮子林桥", "天津之眼", "海河漫步"],
+        highlight: {
+          title: "狮子林桥民俗活力 + 步行衔接古文化街与天津之眼",
+          summary: "以桥头大大小小上百只形态各异的石狮子得名，近年因热情潇洒的“天津大爷跳水”走红全网，也是沿河走到天津之眼的绝佳起点。",
+          bestRoute: "3号线金狮桥站出 → 走上狮子林桥看石狮与海河 → 沿河向北至望海楼与天津之眼"
+        },
+        foods: [
+          { name: "海河东路小馆 & 社区面点", category: "平价实惠", price: "人均 ¥30", mustOrder: "海鲜焖面、锅贴水饺、酥饼", desc: "河北区老社区街头馆子，分量足接地气。" },
+          { name: "金狮桥/建国道沿线甜品咖啡", category: "饮品", price: "人均 ¥25", mustOrder: "热奶茶、现烤华夫饼", desc: "沿河散步手上拿一杯热饮，一路走到三岔河口非常轻松。" }
+        ],
+        plays: [
+          { name: "狮子林桥（石狮文化 & 海河景观）", ticket: "免费", walk: "步行约7分钟", hours: "全天", desc: "桥栏上雕刻了上千只形态逼真、喜怒哀乐各异的石狮子，对岸紧邻古文化街。" },
+          { name: "沿着海河直奔天津之眼", ticket: "沿河免费", walk: "步行约18分钟（沿着河岸走）", hours: "全天", desc: "一路依次经过狮子林桥、望海楼教堂、金汤桥、金刚桥，直到永乐桥天津之眼。" }
+        ],
+        tip: "想完整打卡“天津之眼+狮子林桥+古文化街”，可以在金狮桥下车过桥逛古文化街，再沿河走到天津之眼，全程平路且风景无缝衔接。"
+      },
+      zhongshanlu: {
+        id: "zhongshanlu",
+        name: "中山路",
+        district: "河北区",
+        lines: ["3"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["美食老街", "海河夜景"],
+        tagline: "天津老牌“中山美食街”所在地，顺走望海楼教堂与金刚桥拍摩天轮",
+        bestTime: "傍晚至夜晚",
+        duration: "2 小时",
+        tags: ["中山美食街", "望海楼", "天津之眼", "本地夜市"],
+        highlight: {
+          title: "中山美食街大快朵颐 + 望海楼教堂与天津之眼全景",
+          summary: "天津官方十大美食街之一的“中山美食街”就在站旁，海鲜烧烤、老味火锅极其丰富；向西走约15分钟便是海河三岔河口与天津之眼。",
+          bestRoute: "3号线中山路站出 → 中山美食街吃晚饭 → 向西步行至望海楼教堂与天津之眼看夜景"
+        },
+        foods: [
+          { name: "中山美食街烧烤与海鲜", category: "天津十大美食街", price: "人均 ¥70", mustOrder: "烤生蚝、辣炒蛏子、羊蝎子火锅、津味炒菜", desc: "河北区居民晚间聚餐主阵地，老牌大排档与火锅林立，烟火气浓厚。" },
+          { name: "大悲院/三岔河口附近老素食与小吃", category: "传统味", price: "人均 ¥25", mustOrder: "素斋点心、糖炒栗子", desc: "逛完望海楼和大悲禅院一带可顺道尝一点清爽传统小点。" }
+        ],
+        plays: [
+          { name: "望海楼天主教堂（三岔河口）", ticket: "外观免费", walk: "步行约12分钟", hours: "日间及亮灯时段", desc: "建于1869年的哥特式古教堂，矗立在海河、南运河、北运河三岔河口起点处，历史意义重大。" },
+          { name: "天津之眼摩天轮（金刚桥最佳机位）", ticket: "金刚桥免费拍照 / 摩天轮票约 ¥70", walk: "沿金刚桥步行约15分钟", hours: "09:30–21:30（周一上午例行检修）", desc: "建在永乐桥上的全球唯一跨河摩天轮！在金刚桥上拍整个摩天轮与海河倒影最美，不一定要排队上去坐。" },
+          { name: "大悲禅院", ticket: "香花券约 ¥5", walk: "步行约14分钟", hours: "09:00–16:00", desc: "天津规模最大的明清佛教禅宗寺院，闹市中非常宁静庄严。" }
+        ],
+        tip: "天津之眼门票线上提前几天常常秒空且排队较长，其实在旁边的金刚桥和三岔河口岸边拍整体亮灯夜景比在轿厢内看更震撼。"
+      },
+      beizhan: {
+        id: "beizhan",
+        name: "北站",
+        district: "河北区",
+        lines: ["3", "6"],
+        extraTransfers: [],
+        transferNote: "3号线与6号线高效站台垂直换乘点。",
+        isMustVisit: false,
+        themes: ["百年洋楼"],
+        tagline: "民国影视剧常客！百年天津北站老站舍紧挨着古典北宁公园",
+        bestTime: "上午或下午",
+        duration: "1.5 小时",
+        tags: ["3/6换乘", "百年北站", "北宁公园"],
+        highlight: {
+          title: "打卡《金粉世家》取景地百年北站 + 一站直通宁园",
+          summary: "始建于1903年的天津北站保留着完整的民国风站前天桥和站舍，复古感满满；出站马路斜对面就是古典园林北宁公园南门。",
+          bestRoute: "3/6号线北站出 → 站前拍民国复古火车站 → 步行5分钟进北宁公园"
+        },
+        foods: [
+          { name: "调纬路/中山北路老清真饭庄", category: "经典老味", price: "人均 ¥55", mustOrder: "红烧牛窝骨、醋溜木须、酱羊蹄", desc: "北站周边紧邻老住宅区，藏着不少开了二三十年的平价清真菜馆。" },
+          { name: "北站早点小铺", category: "津味早点", price: "人均 ¥12", mustOrder: "鸡蛋果子、锅巴菜、炸糕", desc: "上班族每日必买的热乎早点铺，物美价廉。" }
+        ],
+        plays: [
+          { name: "天津北站民国历史风貌区", ticket: "外景免费", walk: "出站即见", hours: "全天", desc: "《金粉世家》《风声》《唐山大地震》等多部大片取景地，绿皮火车与复古候车楼宛如穿越百年。" },
+          { name: "北宁公园（南门入）", ticket: "免费", walk: "步行约5分钟", hours: "06:00–21:00", desc: "穿过马路就进园，逛叠翠山、湖心岛和致远塔，古色古香。" }
+        ],
+        tip: "想专门进北站拍铁轨天桥人像建议提前留意火车站开放/进站规则，在站外广场拍外立面已非常有韵味。"
+      },
+      jinjie: {
+        id: "jinjie",
+        name: "金街",
+        district: "和平区",
+        lines: ["4"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["美食老街", "百年洋楼"],
+        tagline: "逛百年和平路金街大铜钱，吃遍南市食品街与网红美食街",
+        bestTime: "下午至夜晚",
+        duration: "2–3 小时",
+        tags: ["和平路金街", "南市食品街", "逛街必去", "必打卡"],
+        highlight: {
+          title: "和平路百年商业街 × 南市食品街一站式买齐伴手礼",
+          summary: "天津最老牌的十字商业金街，步行可达“大铜钱”地标与聚齐天津特产小吃的南市食品街，逛街吃饭买特产一次搞定。",
+          bestRoute: "4号线金街站出 → 逛和平路大铜钱 & 劝业场商圈 → 步行进南市食品街扫荡小吃"
+        },
+        foods: [
+          { name: "南市食品街一站式津味", category: "特产美食城", price: "人均 ¥40", mustOrder: "石头门坎素包、耳朵眼炸糕、麻花、皮糖张", desc: "宫殿式室内美食城，汇聚上百种天津经典小吃，雨雪寒冬躲在室内边逛边吃很舒服。" },
+          { name: "金街周边老牌津菜 & 火锅", category: "商圈正餐", price: "人均 ¥75", mustOrder: "八珍豆腐、津味火锅、脆皮烤鸭", desc: "天河城、和平大悦城及周边小街聚集大量年轻时尚餐馆与老字号。" },
+          { name: "辽宁路/百货大楼附近小吃", category: "街头解馋", price: "人均 ¥20", mustOrder: "现烤肉串、炸串、特色冰粉", desc: "逛街累了随时来一串热乎小吃，超满足。" }
+        ],
+        plays: [
+          { name: "和平路金街 & 大铜钱地标", ticket: "免费逛街", walk: "出站即达", hours: "10:00–22:00", desc: "与滨江道形成黄金“金十字”商业区，地面铺设铜雕牌匾，夜色灯光繁华璀璨。" },
+          { name: "南市旅馆街历史风貌区", ticket: "免费", walk: "步行约6分钟", hours: "全天", desc: "紧邻南市食品街的复古民国风情街区，夜晚灯光与古牌楼质感十足。" },
+          { name: "天河城 / 和平大悦城逛展购物", ticket: "免费入场", walk: "出站直连", hours: "10:00–22:00", desc: "潮玩手办、文创市集和知名品牌集中地，适合避暑躲寒。" }
+        ],
+        tip: "金街距离滨江道、瓷房子都很近，步行串联即可；食品街内买伴手礼同样记得比价并看清生产日期。"
+      },
+      xuzhoudao: {
+        id: "xuzhoudao",
+        name: "徐州道",
+        district: "和平区 / 河西区",
+        lines: ["4"],
+        extraTransfers: [],
+        transferNote: "可地面步行约5分钟前往1号线小白楼站，两站暂无地下直连。",
+        isMustVisit: false,
+        themes: ["百年洋楼", "海河夜景"],
+        tagline: "踩着海河雕塑大光明桥看日落，转角就是英式红砖泰安道",
+        bestTime: "下午 16:00 至晚间",
+        duration: "1.5–2 小时",
+        tags: ["大光明桥", "泰安道五大院", "解放北路"],
+        highlight: {
+          title: "大光明桥海河日落 × 泰安道英式复古建筑群",
+          summary: "4号线南段目前贴近海河的一站，出站往东两步便是金光闪闪的大光明桥四座巨型雕塑，向西便是宁静典雅的泰安道五大院。",
+          bestRoute: "4号线徐州道站出 → 逛泰安道五大院 → 沿解放北路走到大光明桥等海河日落"
+        },
+        foods: [
+          { name: "泰安道五大院英伦风餐厅", category: "氛围西餐/茶饮", price: "人均 ¥95", mustOrder: "英式炸鱼薯条、创意津菜、精品手冲", desc: "在红砖洋楼环抱的院落里喝下午茶或吃一顿西式正餐，非常出片。" },
+          { name: "曲阜道/台儿庄路海河餐吧", category: "沿河小酌", price: "人均 ¥85", mustOrder: "精酿啤酒、鸡尾酒、小食拼盘", desc: "适合晚上欣赏完大光明桥夜景后小坐。" }
+        ],
+        plays: [
+          { name: "海河大光明桥", ticket: "免费", walk: "步行约5分钟", hours: "全天", desc: "桥头四座极具戏剧张力的“日月星辰”金色欧式雕塑，傍晚逆光剪影与夜间泛光非常华丽。" },
+          { name: "泰安道五大院", ticket: "免费", walk: "步行约3分钟", hours: "全天", desc: "仿英国维多利亚时期建筑群，人流量比五大道少，婚礼写真和建筑摄影最爱。" },
+          { name: "解放北路金融历史建筑群", ticket: "外景免费", walk: "出站向北即入", hours: "全天", desc: "保留几十座近代各国银行大楼旧址，宏伟石柱外立面充满厚重感。" }
+        ],
+        tip: "从徐州道步行几分钟即可与1号线小白楼站串联，沿河向北走到津湾广场大约15–20分钟，是一条非常高质量的City Walk动线。"
+      },
+      beininggongyuan: {
+        id: "beininggongyuan",
+        name: "北宁公园",
+        district: "河北区",
+        lines: ["6"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "始建于1906年的清末皇家风范园林，不出城门逛江南式亭台水榭",
+        bestTime: "上午或下午阳光斜照时",
+        duration: "1.5–2 小时",
+        tags: ["百年园林", "免费游园", "汉服拍照"],
+        highlight: {
+          title: "北宁公园（宁园）—— 津门罕见的百年古典大园林",
+          summary: "前身为袁世凯创办的“种植园”，融合北方皇家大气与江南园林精巧，致远塔、叠翠山、九曲桥倒映湖面，免费且超级适合穿汉服或旗袍拍照。",
+          bestRoute: "6号线北宁公园站出 → 从北/东门入园沿湖绕园一周 → 从南门出顺逛北站"
+        },
+        foods: [
+          { name: "铁东路/中纺前街平价津菜", category: "本地家常", price: "人均 ¥40", mustOrder: "老爆三、红烧黄鱼、手工水饺", desc: "周边都是老社区，小店实惠量大、味道实在。" },
+          { name: "老字号烧饼 & 羊汤小馆", category: "热乎简餐", price: "人均 ¥20", mustOrder: "麻酱酥烧饼、清真羊汤", desc: "游园前后在附近吃碗热汤配脆烧饼非常惬意。" }
+        ],
+        plays: [
+          { name: "北宁公园（宁园）全园漫游", ticket: "免费", walk: "出站即达园门", hours: "06:00–21:00", desc: "致远塔、畅观楼、湖心亭与回廊曲折幽深，夏天满湖荷叶，冬天残荷飞雪都很有意境。" },
+          { name: "公园湖面游船", ticket: "按船型计费（约 ¥40–60/小时）", walk: "园内码头", hours: "春夏季日间", desc: "阳光明媚的周末租条小船在古典园林湖面晃荡，轻松自在。" }
+        ],
+        tip: "宁园也是周六日早起市民唱京剧、练嗓子、放风筝的好地方，想体验原汁原味“哏都大爷大妈”松弛日常千万别错过。"
+      },
+      anshanxidao: {
+        id: "anshanxidao",
+        name: "鞍山西道",
+        district: "南开区",
+        lines: ["6", "8"],
+        extraTransfers: [],
+        transferNote: "6号线与8号线站台垂直换乘，前往五大道或西湖道极方便。",
+        isMustVisit: true,
+        themes: ["美食老街"],
+        tagline: "碳水狂魔与学生党的心头好！步行直抵本地人最爱的西湖道美食街",
+        bestTime: "全天（下午至晚间排档最旺）",
+        duration: "2 小时",
+        tags: ["西湖道美食街", "甜品麻花", "学生吃货圣地", "必打卡"],
+        highlight: {
+          title: "西湖道美食街 — 本地人口耳相传的宝藏平价吃货街",
+          summary: "相比游客扎堆的景区小吃街，西湖道紧邻天大南大与老居民区，这里既有香酥爆表的小店糖火烧、海苔肉松驴打滚，也有炸糕、板栗、鸡丝卷饼。",
+          bestRoute: "6号线鞍山西道站出 → 步行/骑行约8分钟进西湖道从街头吃到街尾"
+        },
+        foods: [
+          { name: "西湖道小窗口甜点 & 糖火烧", category: "排队神店", price: "人均 ¥15", mustOrder: "红糖麻酱酥糖火烧、海苔肉松乳酪驴打滚、芋泥大福", desc: "居民区楼下的神仙甜品铺与酥皮糖火烧，料足味正、几十元就能拎满一大袋。" },
+          { name: "西湖道老王豆皮 & 炸货串", category: "经典街头味", price: "¥10–18", mustOrder: "香辣豆皮卷、现炸藕盒、鸡柳鸡蛋灌饼", desc: "下班放学点永远排着队，趁热拿着边走边吃绝了。" },
+          { name: "现炒板栗 & 西湖道老味包子", category: "市井小吃", price: "¥15–25", mustOrder: "咸蛋黄大肉包、开口糖炒栗子", desc: "学生党最爱的咸蛋黄爆汁大包与甜糯油栗。" }
+        ],
+        plays: [
+          { name: "西湖道夜市吃货扫街", ticket: "免费逛吃", walk: "步行/骑行约8–10分钟", hours: "10:00–22:00（下午4点后最热闹）", desc: "一条几百米长的社区老街藏着几十家几十年手艺的老档口，人均20–30元吃到扶墙出。" },
+          { name: "顺路联游天津大学北缘", ticket: "按校方预约", walk: "骑行约6分钟", hours: "日间", desc: "吃饱喝足可沿鞍山西道一路向东骑行去天大校园散步消食。" }
+        ],
+        tip: "西湖道热门摊位经常排长队，建议避开 18:00 放学下班最高峰，下午 15:30–16:30 去买糖火烧和驴打滚最省时间。"
+      },
+      nancuiping: {
+        id: "nancuiping",
+        name: "南翠屏",
+        district: "南开区",
+        lines: ["6"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "市区唯一的免费山地公园，登顶俯瞰“水滴”体育场、冬天能滑雪",
+        bestTime: "下午及日落前",
+        duration: "2 小时",
+        tags: ["山地公园", "奥体水滴", "冬季滑雪"],
+        highlight: {
+          title: "南翠屏山顶看日落 + 奥城商圈夜景微醺",
+          summary: "用环保建筑土堆砌起的市区奇观山体公园，登顶10分钟不累又能俯瞰奥林匹克中心“水滴”球场和天塔天际线；冬天还开放城市滑雪场。",
+          bestRoute: "6号线南翠屏站出 → 登山步道看日落 → 步行至奥城风情街吃日料/烧烤"
+        },
+        foods: [
+          { name: "时代奥城风情街日韩餐与精酿", category: "热门商圈", price: "人均 ¥75–120", mustOrder: "烤肉拼盘、韩式炸鸡、海鲜烧烤、精酿啤酒", desc: "紧邻水滴和公园的年轻夜生活街区，吃夜宵、微醺聊天氛围超棒。" },
+          { name: "津味大众热炒 & 咖啡甜品", category: "全天美食", price: "人均 ¥45", mustOrder: "铁锅焖面、生椰拿铁", desc: "奥城商业内从早餐到深夜全天候选择丰富。" }
+        ],
+        plays: [
+          { name: "南翠屏公园登山 & 滑雪场", ticket: "公园免费（冬季滑雪/滑草单独收费）", walk: "出站即达山脚", hours: "全天开放（滑雪季视雪场营业时间）", desc: "市区难得一见的环山林木步道，秋天红叶、冬天踩雪，山顶视野毫无遮挡。" },
+          { name: "天津奥林匹克中心（水滴）外景", ticket: "外景免费（如看演唱会购票）", walk: "步行约8分钟", hours: "全天（常有大型演唱会/中超赛事）", desc: "如巨型水滴落入湖中的体育场，晚上灯光亮起犹如蓝宝石。" }
+        ],
+        tip: "遇到水滴体育场办大型演唱会时，南翠屏站和周边体育中心站散场人流量爆表，提前看好末班车或错峰多走一站坐车。"
+      },
+      shuishangdonglu: {
+        id: "shuishangdonglu",
+        name: "水上公园东路",
+        district: "南开区 / 河西区",
+        lines: ["6"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["免费场馆"],
+        tagline: "下车走5分钟进天津最大免费水上公园与动物园，亲子约会首推",
+        bestTime: "全天（9:00–17:00动物园）",
+        duration: "3–4 小时",
+        tags: ["水上公园", "天津动物园", "亲子必去", "必打卡"],
+        highlight: {
+          title: "天津水上公园泛舟 × 天津动物园看萌宠国宝",
+          summary: "地铁6号线把水上公园东门和动物园串联在了一起！公园湖面宽广、园林精巧；南端紧连占地辽阔的天津动物园，还有大熊猫馆、极地馆等。",
+          bestRoute: "6号线水上公园东路站出 → 先游水上公园东岛/神户园 → 南行进天津动物园"
+        },
+        foods: [
+          { name: "水上公园东门周边津菜与海鲜", category: "正餐聚餐", price: "人均 ¥65", mustOrder: "八珍豆腐、清炒虾仁、葱爆羊肉", desc: "宾水西道与水上公园东路沿线餐饮成熟，适合全家逛完公园吃一顿正餐。" },
+          { name: "园区简餐 & 特色冰淇淋", category: "游园补给", price: "人均 ¥20", mustOrder: "动物园文创雪糕、烤肠煎饼", desc: "游园体力消耗大，可提前在地铁旁便利店备好水和轻食零食。" }
+        ],
+        plays: [
+          { name: "天津水上公园（东门入）", ticket: "免费入园（游船/游乐项目收费）", walk: "步行约4分钟", hours: "06:00–21:00", desc: "天津最大的综合性大型公园，包含日式风情的“神户园”、长堤卧波、划船泛舟，超级松弛。" },
+          { name: "天津动物园", ticket: "成人票约 ¥30（学生/儿童优惠）", walk: "出站步行约10分钟至东门/北门", hours: "08:30–17:30", desc: "大熊猫“喜乐”等超人气动物、非洲象、猛兽区与两栖馆一应俱全，带娃必逛。" },
+          { name: "鲁能城购物中心", ticket: "免费", walk: "步行约10分钟", hours: "10:00–22:00", desc: "逛累了直接去空调充足的商场吃饭和喝奶茶。" }
+        ],
+        tip: "水上公园和动物园面积都非常大，穿一双最舒服的运动鞋！若主要目标是动物园，从水上公园东路站下车比3号线周邓纪念馆站近得多。"
+      },
+      zhongliuyiyuan: {
+        id: "zhongliuyiyuan",
+        name: "肿瘤医院",
+        district: "河西区",
+        lines: ["6", "7"],
+        extraTransfers: ["5号线"],
+        transferNote: "5、6、7号线三线大换乘枢纽，可快速转赴文化中心或天塔。",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "三线换乘大枢纽，旁边藏着体院北老牌居民区美味小馆",
+        bestTime: "全天中转 / 饭点觅食",
+        duration: "0.5–1 小时",
+        tags: ["三线换乘", "体院北美食"],
+        highlight: {
+          title: "5/6/7号线三线高效枢纽 × 体院北社区老店",
+          summary: "7号线南段开通后升级为三线交汇大站，从鼓楼老城坐7号线前往文化中心或奥体方向，在此可极其顺畅地换乘5或6号线。",
+          bestRoute: "站内三线自由换乘 → 若想觅食出站步入体院北环湖中路"
+        },
+        foods: [
+          { name: "体院北社区老馆子（环湖中路）", category: "老小区味道", price: "人均 ¥45", mustOrder: "砂锅牛肉、老味酸菜白肉、素水饺", desc: "老河西住宅区滋养出来的实在餐馆，汤鲜菜足不踩雷。" },
+          { name: "社区现做早点与烘培", category: "简餐", price: "人均 ¥15", mustOrder: "肉馅饼、红豆粥、老式面包", desc: "中转停留时随手买一份垫肚子超安心。" }
+        ],
+        plays: [
+          { name: "三线快速换乘通往文化中心/奥体", ticket: "地铁内换乘", walk: "站内换乘", hours: "全天运营时段", desc: "往东1站到天津宾馆、2站到文化中心看四大博物馆；往北1站即天塔。" },
+          { name: "体院北林荫社区漫步", ticket: "免费", walk: "步行约5分钟", hours: "全天", desc: "梧桐成荫的河西老居住街区，静谧又有生活质感。" }
+        ],
+        tip: "换乘人流集中在早晚时段，从7号线去文化中心记得在此换乘5号线或6号线，仅2站直达。"
+      },
+      wenhuazhongxin: {
+        id: "wenhuazhongxin",
+        name: "文化中心",
+        district: "河西区",
+        lines: ["6", "11"],
+        extraTransfers: ["5号线"],
+        transferNote: "5、6、11号线三线交汇文化大站，D/K口直通博物馆广场。",
+        isMustVisit: true,
+        themes: ["免费场馆"],
+        tagline: "天津颜值与文化浓度巅峰！免费逛自然博物馆、天博、美术馆、大剧院",
+        bestTime: "全天 09:00–17:00（傍晚看喷泉）",
+        duration: "3–5 小时（可泡一整天）",
+        tags: ["天津博物馆", "自然博物馆", "万象城", "免费场馆", "必打卡"],
+        highlight: {
+          title: "四大国家级/省级免费馆群 + 万象城一站式逛吃",
+          summary: "绕着一片人工大湖分布着天津博物馆、自然博物馆、美术馆、图书馆与大剧院，无论刮风下雨还是酷暑严冬都是顶级文化享受，地铁5/6/11三线直达！",
+          bestRoute: "5/6/11号线文化中心站D/K口出 → 上午逛自然博物馆 → 午饭去万象城 → 下午逛天博 & 美术馆"
+        },
+        foods: [
+          { name: "天津万象城（原银河国际）餐饮群", category: "高颜值商圈", price: "人均 ¥60–150", mustOrder: "精品津菜、港式茶点、新式茶饮与网红烘焙", desc: "直通文化中心的超大型高端商场，负一层到五层汇聚各地人气美食，带娃和长辈都好安排。" },
+          { name: "文化中心湖畔地下美食街", category: "便捷简餐", price: "人均 ¥30", mustOrder: "热面条、轻食沙拉、咖啡", desc: "就在馆群广场下方，逛完博物馆快速充电的绝佳去处。" }
+        ],
+        plays: [
+          { name: "天津自然博物馆（文化中心馆区）", ticket: "免费（须提前公众号预约）", walk: "D/K口步行约5分钟", hours: "09:00–16:30（周一闭馆）", desc: "巨型霸王龙与恐龙骨架大厅震撼全场，古生物、海洋馆与活体动物展超受大小朋友喜爱。" },
+          { name: "天津博物馆", ticket: "免费（需预约）", walk: "步行约5分钟", hours: "09:00–16:30（周一闭馆）", desc: "天鹅造型外观，馆藏中华百年看天津通史、西周太保鼎、雪景寒林图等国宝重器。" },
+          { name: "天津美术馆 & 天津图书馆", ticket: "免费", walk: "步行约3–5分钟", hours: "09:00–16:30（美术馆周一闭馆）", desc: "极简白色几何艺术空间与超大中庭采光阅读大厅，随手拍极简大片。" },
+          { name: "天津大剧院 & 中心湖音乐喷泉", ticket: "广场免费（看剧另购票）", walk: "湖对岸", hours: "全天（夏季晚间常有音乐喷泉）", desc: "傍晚坐在湖岸台阶吹风看大剧院在水中的倒影，超级治愈。" }
+        ],
+        tip: "自然博物馆和天博极热门，建议提前3–5天在公众号预约门票！且除了图书馆外，博物馆和美术馆周一全都闭馆，切勿跑空。"
+      },
+      fuandajie: {
+        id: "fuandajie",
+        name: "福安大街",
+        district: "和平区",
+        lines: ["7"],
+        extraTransfers: [],
+        transferNote: "2025年新开通7号线南段核心商圈站，切入南市与和平老街区极快。",
+        isMustVisit: false,
+        themes: ["美食老街"],
+        tagline: "7号线新晋老城烟火站，步行直入南市美食街与南门外大街",
+        bestTime: "全天适宜",
+        duration: "1.5 小时",
+        tags: ["2025新线", "南市美食", "老城商圈"],
+        highlight: {
+          title: "老城南门外与南市风貌的全新地铁切入点",
+          summary: "过去来南市慎益大街与南门外大街得从二纬路或鼓楼多走一段，如今7号线福安大街站直接下车即达，去吃老字号清真烧麦或食品街超级顺。",
+          bestRoute: "7号线福安大街站出 → 向东进南市食品街/旅馆街，向西逛南门外大街商圈"
+        },
+        foods: [
+          { name: "南市慎益大街老字号小吃", category: "津门风味", price: "人均 ¥35", mustOrder: "三鲜烧麦、老味锅巴菜、炸糕", desc: "汇聚地道老天津卫早午餐选择，不用跑远就能品尝经典。" },
+          { name: "南门外大街老牌面馆与火锅", category: "日常美味", price: "人均 ¥55", mustOrder: "铜锅涮羊肉、手擀打卤面", desc: "本地老和平人聚会吃铜锅的热门片区。" }
+        ],
+        plays: [
+          { name: "南市旅馆街民国风情步行", ticket: "免费", walk: "步行约5分钟", hours: "全天", desc: "整饬一新的民国风格街区，适合拍照漫步与探店。" },
+          { name: "南开大悦城 / 荣业大街逛街", ticket: "免费", walk: "步行约6–8分钟", hours: "10:00–22:00", desc: "轻松衔接南开和平交界最核心吃喝玩乐区。" }
+        ],
+        tip: "从本站向北走10分钟即达鼓楼，向南两站就是天大六里台，动线非常灵活。"
+      },
+      tianda: {
+        id: "tianda",
+        name: "天津大学六里台",
+        district: "南开区",
+        lines: ["7", "8"],
+        extraTransfers: [],
+        transferNote: "7号线与8号线在此换乘（目前暂为出站换乘，使用乘车码/刷卡30分钟内享连续计费）。",
+        isMustVisit: true,
+        themes: ["免费场馆"],
+        tagline: "2025新线直抵中国第一所现代大学！打卡北洋广场与春日的海棠花海",
+        bestTime: "春季 3月底–4月初（海棠季）/ 全年日间",
+        duration: "2–3 小时",
+        tags: ["2025新线", "天大海棠", "百年学府", "必打卡"],
+        highlight: {
+          title: "中国近代第一所大学（北洋大学）文化漫游",
+          summary: "7号线通车后告别以往“天大没有正门地铁”的历史！下车就是六里台与天大东门，春季全校700余株海棠齐放盛况空前，四季皆有浓厚学府书香气。",
+          bestRoute: "7号线天津大学六里台站出 → 东门入校逛北洋大学堂广场 → 敬业湖 → 第九教学楼"
+        },
+        foods: [
+          { name: "天大卫津路校园食堂 & 周边小吃", category: "青春学府味", price: "人均 ¥20", mustOrder: "校内面食窗口、卫津路咖啡与学生简餐", desc: "校园周边卫津路、鞍山西道一路遍布平价炸串、鸡公煲、奶茶和特色小面。" },
+          { name: "鞍山西道/西湖道串联小吃", category: "步行可达", price: "人均 ¥25", mustOrder: "西湖道糖火烧、老王豆皮", desc: "穿出天大北门或西门很快就能走上鞍山西道美食带。" }
+        ],
+        plays: [
+          { name: "天津大学（卫津路校区）校园漫游", ticket: "免费（校外访客需按官方规定提前预约入校）", walk: "出站即达校区东侧", hours: "日间开放时段", desc: "漫步敬业湖、青年湖、北洋大学纪念亭与老教学楼，每年四月“天大·海棠季”花雨如雪，全城瞩目。" },
+          { name: "冯骥才文学艺术研究院外景/预约展览", ticket: "视开放展览预约", walk: "校园西南侧", hours: "日间", desc: "极具建筑美学的人文院落，常有民俗文化、雕塑与民间艺术特展。" }
+        ],
+        tip: "校外游客参观天津大学务必提前查好“天津大学”官方公众号的访客预约政策，海棠季期间需要提前抢预约名额。"
+      },
+      nanda: {
+        id: "nanda",
+        name: "南开大学八里台",
+        district: "南开区",
+        lines: ["7", "11"],
+        extraTransfers: [],
+        transferNote: "7号线与11号线换乘站，南开大学八里台校区东门近在咫尺。",
+        isMustVisit: true,
+        themes: ["免费场馆"],
+        tagline: "双线直达百年南开园！在马蹄湖畔追寻西南联大文脉与“允公允能”",
+        bestTime: "夏季赏荷 / 秋季看银杏 / 全年日间",
+        duration: "2–3 小时",
+        tags: ["南开大学", "西南村美食", "7/11换乘", "必打卡"],
+        highlight: {
+          title: "百年南开园历史建筑群 + 西南村烟火小吃",
+          summary: "7号线与11号线在此交汇，直通南开大学八里台老校区。入园瞻仰周恩来总理塑像、思源堂、西南联大纪念碑，夏天马蹄湖满池碧荷摇曳生姿。",
+          bestRoute: "7/11号线南开大学八里台站出 → 东门入南开园逛主楼/马蹄湖/思源堂 → 西南门出吃西南村美食"
+        },
+        foods: [
+          { name: "西南村菜市场及学生美食", category: "校园周边神级吃货点", price: "人均 ¥20", mustOrder: "网红爆浆大福、肉松驴打滚、手抓饼、烤冷面", desc: "紧邻南开西南门的老式社区市场里藏着物美价廉的甜品、卤味与学生最爱小吃。" },
+          { name: "八里台立交桥周边老馆子", category: "实惠津菜", price: "人均 ¥45", mustOrder: "锅包肉、麻辣香锅、津味家常菜", desc: "师生聚餐首选，分量大且味道稳。" }
+        ],
+        plays: [
+          { name: "南开大学（八里台校区）", ticket: "免费（校外访客需提前按规定在南开大学公众号预约）", walk: "出站即达东门", hours: "日间开放时段", desc: "始建于1919年的百年学府，打卡思源堂（现存最老教学楼）、马蹄湖夏季荷花、大中路百年法桐与西南联大纪念碑。" },
+          { name: "11号线快速横穿五大道南缘至文化中心", ticket: "地铁内直通", walk: "站内换乘", hours: "运营时段", desc: "逛完南大坐上11号线向东4站直抵文化中心，一天轻松串联名校与博物馆群。" }
+        ],
+        tip: "南开大学和天津大学一墙之隔，建议提前在各自官方公众号预约同一天入校，逛完天大穿过校内通道或外围路即可步入南大。"
+      },
+      shuishangxilu: {
+        id: "shuishangxilu",
+        name: "水上公园西路",
+        district: "南开区",
+        lines: ["11"],
+        extraTransfers: [],
+        transferNote: "11号线西端终点站，接驳复康路高校与水上公园西侧。",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "11号线西部起点，紧邻水上公园西门与复康路静谧林荫道",
+        bestTime: "上午或下午",
+        duration: "1.5 小时",
+        tags: ["11号线起点", "水上公园西门"],
+        highlight: {
+          title: "避开东门人流的公园西翼慢游入口",
+          summary: "从水上公园西门切入往往更加清静，适合清晨晨跑、带老人孩子散步，再搭11号线一路向东直达八里台和文化中心。",
+          bestRoute: "11号线水上公园西路站出 → 步入水上公园西门或复康路绿道"
+        },
+        foods: [
+          { name: "复康路周边老牌津菜与水饺", category: "居民餐馆", price: "人均 ¥50", mustOrder: "鲅鱼水饺、酱爆鸡丁、酥炸小黄鱼", desc: "附近老小区食肆偏稳重实惠风格，鲜美家常。" },
+          { name: "王顶堤方向早点/烤串", category: "简餐", price: "人均 ¥20", mustOrder: "老豆腐、鸡蛋灌饼", desc: "骑车5分钟即可进入热闹的王顶堤生活美食区。" }
+        ],
+        plays: [
+          { name: "水上公园西门片区", ticket: "免费", walk: "步行约6分钟", hours: "06:00–21:00", desc: "公园西侧水岸风光雅致，野鸭成群，长椅上晒太阳非常惬意。" },
+          { name: "水上公园西路生态漫步", ticket: "免费", walk: "出站即达", hours: "全天", desc: "林荫整齐人少车稀的南开慢行路段。" }
+        ],
+        tip: "若从南大或天大西侧逛完想省步，从这里坐11号线一路向东非常便捷。"
+      },
+      tonglou: {
+        id: "tonglou",
+        name: "佟楼",
+        district: "河西区",
+        lines: ["11"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["百年洋楼"],
+        tagline: "河西老牌生活雅区，无缝切入马场道老洋楼与复古咖啡小巷",
+        bestTime: "午后 14:00–17:30",
+        duration: "1.5 小时",
+        tags: ["马场道", "复古街区", "老河西味"],
+        highlight: {
+          title: "从佟楼钻进马场道东段洋楼群，人少景美的清静路线",
+          summary: "佟楼一带是老天津人心目中的精致街区，出站向北即达马场道与五大道东南缘，顺着围堤道或马场道散步超有老洋楼烟火感。",
+          bestRoute: "11号线佟楼站出 → 逛儿童医院旁小巷美食 → 向北步入马场道看洋楼"
+        },
+        foods: [
+          { name: "佟楼老字号卤味 & 熟食", category: "街头传统", price: "人均 ¥30", mustOrder: "酱牛肉、五香素鸡、传统炸糕", desc: "老河西居民日常排队买熟食和点心的片区，品质稳。" },
+          { name: "马场道沿线小众日料 & 咖啡", category: "巷弄风味", price: "人均 ¥65", mustOrder: "精致定食、澳白咖啡", desc: "隐匿在红砖墙后的小店，午后阳光透进来极美。" }
+        ],
+        plays: [
+          { name: "马场道历史风貌街（东段）", ticket: "免费", walk: "步行约6分钟", hours: "全天", desc: "看天津工商学院旧址（天外）、睦南道东段洋楼，比人流如织的民园广场更加宁静。" },
+          { name: "人民公园北侧串联", ticket: "免费", walk: "骑行约7分钟", hours: "06:00–21:30", desc: "沿马场道继续向东即可无缝到达人民公园和下瓦房。" }
+        ],
+        tip: "想避开周末小白楼地铁口的庞大客流，坐11号线在佟楼下车从南边切入五大道，体验会从容得多。"
+      },
+      yingbinguan: {
+        id: "yingbinguan",
+        name: "迎宾馆",
+        district: "河西区",
+        lines: ["11"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "林荫道深处的雅致花园街区，步行可达彩悦城与文化中心西门",
+        bestTime: "下午",
+        duration: "1.5 小时",
+        tags: ["友谊路林荫", "亲子商圈", "近文化中心"],
+        highlight: {
+          title: "友谊路林荫大道漫步 + 彩悦城阳光乐园亲子时光",
+          summary: "11号线沿友谊路铺设，迎宾馆站绿树环抱、道路整洁宽敞，是前往友谊路高级美食及文化中心西北角的惬意步行起点。",
+          bestRoute: "11号线迎宾馆站出 → 沿友谊路树荫漫步 → 逛彩悦城或直行进文化中心"
+        },
+        foods: [
+          { name: "友谊路老牌津菜与粤菜名店", category: "高端宴请/正餐", price: "人均 ¥130+", mustOrder: "津味官府菜、烤鸭、粤式点心", desc: "天津政商与家庭重要宴请聚集地，出品细腻稳定。" },
+          { name: "彩悦城亲子主题简餐", category: "家庭饮食", price: "人均 ¥45", mustOrder: "儿童营养餐、烘焙甜点", desc: "带小朋友在文化中心玩累了随时来吃饭休息。" }
+        ],
+        plays: [
+          { name: "友谊路林荫街区散步", ticket: "免费", walk: "出站即达", hours: "全天", desc: "秋天法国梧桐与银杏金黄漫天，环境安静舒心。" },
+          { name: "阳光乐园（彩悦城）亲子中心", ticket: "商场免费（游乐项目单收费）", walk: "步行约6分钟", hours: "10:00–21:30", desc: "内有丰富儿童室内游乐与互动体验馆，适合雨雪天遛娃。" }
+        ],
+        tip: "这一带餐厅普遍环境安静优美，适合带家中长辈聚餐。"
+      },
+      dawangzhuang: {
+        id: "dawangzhuang",
+        name: "大王庄",
+        district: "河东区",
+        lines: ["9"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["海河夜景"],
+        tagline: "9号线出城第一站！沿着海河东路散步，隔水望泰安道英伦夜景",
+        bestTime: "傍晚至夜晚",
+        duration: "1 小时",
+        tags: ["海河东岸", "9号线", "傍晚散步"],
+        highlight: {
+          title: "海河东岸清静观景带，对望利顺德与英式洋楼群",
+          summary: "就在天津站向东一站，避开了津湾广场的人潮，却能在对岸近距离端详海河两岸欧式天际线与大光明桥。",
+          bestRoute: "9号线大王庄站出 → 步行约5分钟至海河东路亲水堤岸散步"
+        },
+        foods: [
+          { name: "海河东路/大王庄老社区津菜", category: "实惠中餐", price: "人均 ¥50", mustOrder: "老爆三、红烧牛尾、家常小海鲜", desc: "河东区口碑老馆子，价格比对岸和平区更亲民。" },
+          { name: "十一经路咖啡与简餐", category: "街头轻餐", price: "人均 ¥25", mustOrder: "拿铁、手工水饺", desc: "邻近写字楼与社区，方便顺路解决一餐。" }
+        ],
+        plays: [
+          { name: "海河东路漫步（大光明桥—保定桥段）", ticket: "免费", walk: "步行约5分钟", hours: "全天", desc: "海河东岸视角绝佳，对岸就是造型华丽的保定桥（风帆造型）与泰安道英式大楼。" },
+          { name: "保定桥拍海河夜景", ticket: "免费", walk: "沿河走约8分钟", hours: "全天", desc: "白色巨帆状悬索桥与对岸欧式建筑群在灯火中相映生辉。" }
+        ],
+        tip: "从津湾广场或者天津站沿着海河往东南方向走，走到保定桥和大光明桥正好在大王庄一带乘9号线或折返。"
+      },
+      zhigu: {
+        id: "zhigu",
+        name: "直沽",
+        district: "河东区",
+        lines: ["9"],
+        extraTransfers: ["5号线"],
+        transferNote: "9号线与5号线重要换乘站！市区南半环去滨海新区看海，不用绕天津站，直接在直沽站换乘9号线最快。",
+        isMustVisit: false,
+        themes: ["海河夜景"],
+        tagline: "天津古城名“直沽寨”起源印象，5/9换乘快捷去往滨海新区",
+        bestTime: "傍晚或中转",
+        duration: "1 小时",
+        tags: ["5/9换乘", "直沽桥", "滨海中转"],
+        highlight: {
+          title: "走上“月牙拱桥”直沽桥，打卡海河下游唯美光影",
+          summary: "不仅承担文化中心方向换乘9号线去滨海的重任，出站不远的直沽桥造型极具现代感，夜晚跨海河弯月拱形倒影非常好看。",
+          bestRoute: "5号线转9号线去滨海（或出站看直沽桥与大直沽街区）"
+        },
+        foods: [
+          { name: "大直沽老店海鲜与津菜", category: "河东本地菜", price: "人均 ¥60", mustOrder: "炖小黄鱼、家常渤海皮皮虾、蒜蓉扇贝", desc: "离塘沽更近的河东老区，海鲜做法实惠鲜美。" },
+          { name: "居民区早点与面点", category: "家常小吃", price: "人均 ¥15", mustOrder: "锅巴菜、炸糕", desc: "早晨坐9号线去滨海之前可以在站外快速来一份津味早点。" }
+        ],
+        plays: [
+          { name: "海河直沽桥（奉化桥）夜景", ticket: "免费", walk: "步行约8分钟", hours: "全天", desc: "白色的“月亮拱”跨过开阔海河水面，夜间亮灯像极了海河上一弯新月。" },
+          { name: "5/9号线快速中转直奔塘沽", ticket: "地铁内换乘", walk: "站内换乘", hours: "运营时间", desc: "从文化中心、下瓦房坐5号线到直沽换9号线去塘沽，省下20分钟绕路时间！" }
+        ],
+        tip: "9号线是高架轻轨与地下混合线，出了市区过了中山门会驶上高架桥，沿途可欣赏津滨沿线城市与湿地风光。"
+      },
+      tanggu: {
+        id: "tanggu",
+        name: "塘沽",
+        district: "滨海新区",
+        lines: ["9"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["滨海看海", "美食老街"],
+        tagline: "下轻轨先吃地道渤海湾海鲜！逛老字号洋货市场、吹海河外滩海风",
+        bestTime: "上午至晚上",
+        duration: "3 小时",
+        tags: ["渤海海鲜", "海河外滩", "洋货市场", "必打卡"],
+        highlight: {
+          title: "塘沽海鲜盛宴 + 百年商埠海河外滩与洋货地标",
+          summary: "9号线出市区进入滨海核心的第一站！下车就是大名鼎鼎的洋货市场，往南走或短途打车即达海河外滩公园与“东方公主号”邮轮，还能饱餐一顿肥美渤海海鲜。",
+          bestRoute: "9号线塘沽站出 → 打卡洋货市场 → 吃塘沽海鲜大排档 → 逛海河外滩公园看海鸥"
+        },
+        foods: [
+          { name: "塘沽本地海鲜大排档 / 海鲜酒楼", category: "渤海湾鲜味", price: "人均 ¥85–130", mustOrder: "清蒸皮皮虾（带籽极肥）、梭子蟹、八带蛸、海鲜疙瘩汤", desc: "渤海湾水温偏低海鲜肉质格外紧实清甜！春末及秋冬季节皮皮虾与螃蟹肥美到巅峰。" },
+          { name: "贴饽饽熬小鱼（滨海渔家名菜）", category: "津味非遗渔家菜", price: "人均 ¥65", mustOrder: "玉米面大饼贴锅边配鲜炖杂鱼", desc: "大铁锅沿贴一圈金黄玉米面饽饽，锅底小鱼吸饱酱汁，玉米饽饽底面焦香蘸汤绝了。" },
+          { name: "塘沽老街清真早点与烤串", category: "本地小吃", price: "人均 ¥30", mustOrder: "羊肉串、麻酱烧饼、海鲜卤面", desc: "充满码头海港风情的街头味道。" }
+        ],
+        plays: [
+          { name: "海河外滩公园 & “东方公主号”邮轮", ticket: "公园免费（登船游览视项目另计）", walk: "出站打车约5分钟 / 步行约15–20分钟", hours: "全天（冬春海鸥众多）", desc: "看海河奔流入海前最宽阔的江面、巨型风帆喷泉雕塑与传奇港片取景船“东方公主号”外景。" },
+          { name: "洋货市场步行街", ticket: "免费逛街", walk: "出站即达", hours: "09:30–18:00", desc: "天津上世纪起家的特色海港杂货淘货地，感受昔日津门码头商贸氛围，适合走马观花拍照。" },
+          { name: "联动接驳：天津海昌极地海洋公园", ticket: "成人票约 ¥200+", walk: "打车约10分钟", hours: "09:00–17:00", desc: "可观赏白鲸、海豚秀与超长海底隧道，非常受亲子家庭青睐。" }
+        ],
+        tip: "海鲜一定要选本地居民常去、明码标价的老店；洋货市场买东西多砍价多对比，切勿轻信所谓原装进口高价手表。"
+      },
+      taida: {
+        id: "taida",
+        name: "泰达",
+        district: "滨海新区",
+        lines: ["9"],
+        extraTransfers: [],
+        transferNote: "可在此接驳滨海新区城市核心商圈及现代公园绿地。",
+        isMustVisit: false,
+        themes: ["滨海看海"],
+        tagline: "摩登滨海CBD缩影，打卡巨型绿色露营胜地泰丰公园",
+        bestTime: "全天",
+        duration: "1.5–2 小时",
+        tags: ["泰丰公园", "热带植物园", "摩登滨海"],
+        highlight: {
+          title: "泰丰公园草坪晒太阳 + 泰达现代商务街区",
+          summary: "9号线高架驶过整齐划一的泰达现代化大楼群，泰丰公园草坪极大极绿，非常适合春日野餐与秋天赏红枫银杏。",
+          bestRoute: "9号线泰达站出 → 骑行/打车约6分钟至泰丰公园与滨海MSD"
+        },
+        foods: [
+          { name: "滨海MSD / 泰达时尚广场餐区", category: "现代商圈", price: "人均 ¥70", mustOrder: "海鲜自助、韩式烤肉、精酿餐吧", desc: "环境干净现代，聚集大量外企白领爱去的精致日韩餐与西餐。" },
+          { name: "泰达老字号津味馆子", category: "地道中餐", price: "人均 ¥55", mustOrder: "醋溜鱼片、虾仁蛋羹", desc: "干净清爽的正餐选择。" }
+        ],
+        plays: [
+          { name: "泰丰公园", ticket: "免费", walk: "骑行/打车约6–8分钟", hours: "全天开放", desc: "大面积起伏缓坡草坪如油画般开阔，是滨海人公认的最美周末野餐露营公园。" },
+          { name: "泰达热带植物园", ticket: "门票约 ¥30–40", walk: "打车约5分钟", hours: "09:00–16:30", desc: "大型玻璃温室内的热带雨林奇观，尤其冬天去暖意融融、满眼绿植。" }
+        ],
+        tip: "如果行程主力在“滨海图书馆”和“国家海洋博物馆”，在下一站【市民广场】下车更近更快。"
+      },
+      shiminguangchang: {
+        id: "shiminguangchang",
+        name: "市民广场",
+        district: "滨海新区",
+        lines: ["9"],
+        extraTransfers: [],
+        transferNote: "去往网红“滨海图书馆”及接驳“国家海洋博物馆”的最优地铁站。",
+        isMustVisit: true,
+        themes: ["滨海看海", "免费场馆"],
+        tagline: "走入魔幻“滨海之眼”书山图书馆，转公交直抵海上故宫海洋博物馆！",
+        bestTime: "全天（09:30–17:30）",
+        duration: "半天至全天",
+        tags: ["滨海图书馆", "国家海洋博物馆", "滨海看海", "必打卡"],
+        highlight: {
+          title: "中国最美图书馆“滨海之眼” + 接驳国家海洋博物馆",
+          summary: "滨海旅行核心！出站步行10来分钟就是造型科幻的滨海文化中心（含巨型球体中庭的滨海图书馆、科技馆）；站外打车或乘公交即可直赴绝美的临海国家海洋博物馆。",
+          bestRoute: "9号线市民广场站A2/A5口出 → 步行/骑行1.5km打卡滨海图书馆 → 打车约15分钟至国家海洋博物馆"
+        },
+        foods: [
+          { name: "滨海文化中心 & 万达广场餐饮", category: "一站式饮食", price: "人均 ¥55", mustOrder: "海鲜水饺（鲅鱼/皮皮虾馅）、焖锅、轻食咖啡", desc: "滨海图书馆同在一座大型文化综合体中，室内饮食、奶茶和休息区一应俱全。" },
+          { name: "生态城/海博馆周边海鲜家常菜", category: "海味正餐", price: "人均 ¥80", mustOrder: "海肠捞饭、蒜蓉生蚝、清炖海鱼", desc: "逛完海洋博物馆顺便在周边海鲜馆补顿海鲜能量。" }
+        ],
+        plays: [
+          { name: "天津滨海图书馆（滨海文化中心）", ticket: "免费进入（如节假日限流提前在公众号预约）", walk: "A2/A5口出步行约15分钟或骑行5分钟", hours: "周二至周日 09:30–20:00（周一上午闭馆或全天闭馆以公告为准）", desc: "由荷兰MVRDV设计，中庭白色波浪形“书山”梯田环抱发光巨球“滨海之眼”，未来感爆表（入内请保持安静，书山层请勿奔跑、使用手机拍摄且禁用闪光灯和自拍杆）。" },
+          { name: "国家海洋博物馆", ticket: "基础展免费（极抢手！需提前7天在官方小程序预约；或购收费临展票入馆）", walk: "市民广场站打车约15分钟或乘生态城旅游公交", hours: "09:00–17:00（周一闭馆）", desc: "中国唯一国家级综合性海洋博物馆，三面环海“鱼跃海面”外观惊艳，内部远古海洋龙、鲸鲨骨架、大航海时代馆非常震撼。" },
+          { name: "滨海科技馆 & 美术馆", ticket: "科技馆约 ¥60 / 美术馆免费", walk: "均在滨海文化中心内", hours: "09:30–17:00（周一闭馆）", desc: "长征五号火箭模型与互动科技体验，适合带孩子一并游览。" }
+        ],
+        tip: "国家海洋博物馆门票非常热门，务必提前预约；且图书馆和海博馆通常周一闭馆，千万别周一跑去滨海新区！"
+      },
+      donghailu: {
+        id: "donghailu",
+        name: "东海路",
+        district: "滨海新区",
+        lines: ["9"],
+        extraTransfers: [],
+        transferNote: "9号线东端终点站，离渤海湾海岸线最近的地铁站。",
+        isMustVisit: false,
+        themes: ["滨海看海"],
+        tagline: "离海最近的地铁终点！打车10分钟直抵东疆亲海公园看日出喂海鸥",
+        bestTime: "清晨日出 / 下午 15:00 至日落",
+        duration: "2–3 小时",
+        tags: ["9号线终点", "东疆亲海公园", "看海看日出"],
+        highlight: {
+          title: "出站奔赴海岸线：东疆亲海公园看海与踏浪",
+          summary: "坐到9号线终点站就能闻到咸咸的海风！这里出站打车10来分钟直达东疆亲海公园、海贝乐园与东疆湾人工沙滩，日出和海鸥大片轻松拿捏。",
+          bestRoute: "9号线东海路站出 → 打车约10分钟至东疆亲海公园 → 沿海岸线漫步至东疆湾沙滩"
+        },
+        foods: [
+          { name: "东疆岸边渔家海鲜馆", category: "港口海味", price: "人均 ¥85", mustOrder: "辣炒花蛤、清蒸海虾、渤海鱼炖豆腐", desc: "吹完海风吃一桌热腾腾海鲜砂锅与海鲜面，鲜掉眉毛。" },
+          { name: "东疆亲海公园海景咖啡车", category: "海风轻食", price: "人均 ¥30", mustOrder: "海盐气泡水、热美式、烤肠", desc: "海岸栈道上的移动咖啡车，坐在堤坝石阶上看海吹风极浪漫。" }
+        ],
+        plays: [
+          { name: "东疆亲海公园", ticket: "免费开放", walk: "打车约10–15分钟", hours: "全天（日出与涨潮时分最美）", desc: "蜿蜒伸向大海的亲海栈道与白色网红灯塔，秋冬春有成群西伯利亚海鸥迎风飞舞。" },
+          { name: "东疆湾沙滩景区", ticket: "视季节门票约 ¥50（淡季有时优惠）", walk: "紧邻亲海公园南侧", hours: "08:30–18:00（夏季延至夜场）", desc: "华北知名人造金沙海滩，适合踩沙、玩帆船摩托艇和亲子挖沙。" }
+        ],
+        tip: "海边紫外线强且海风大，注意防晒及带上防风外套；冬季海鸥极多可带小面包块（注意遵守园区文明投喂指引），返程留意9号线末班车时间约在22:00前。"
+      },
+      zhongbei: {
+        id: "zhongbei",
+        name: "中北",
+        district: "西青区",
+        lines: ["8"],
+        extraTransfers: [],
+        transferNote: "2026年11月新通8号线西北端起点站，全自动无人驾驶列车自此始发直贯市区。",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "8号线起点直达西青核心！逛热带植物观光园、曹庄花卉与永旺商圈",
+        bestTime: "全天（上午逛花市与温室最佳）",
+        duration: "2–3 小时",
+        tags: ["8号线起点", "热带植物园", "曹庄花卉", "永旺商圈"],
+        highlight: {
+          title: "天津热带植物观光园 × 曹庄花卉市场冬日暖游",
+          summary: "坐新开通的8号线一路往西北到头，就能在北方寒冬里一头扎进四季恒温的巨型热带雨林温室，旁边就是华北知名的曹庄花卉市场与中北永旺梦乐城。",
+          bestRoute: "8号线中北站出 → 先逛曹庄花卉与热带植物观光园 → 步行至中北永旺吃午饭"
+        },
+        foods: [
+          { name: "中北永旺梦乐城人气餐饮", category: "大型商圈", price: "人均 ¥55–80", mustOrder: "津味家常菜、日韩烤肉、现做烘焙与奶茶", desc: "城西居民周末遛娃聚餐首选地，餐饮品牌丰富且停车/地铁接驳方便。" },
+          { name: "西青中北镇地道农家与清真菜", category: "本地热炒", price: "人均 ¥50", mustOrder: "铁锅炖鱼、酱焖牛肉、农家贴饼子", desc: "附近老街区有不少经营多年的平价清真老馆与农家风味小店。" }
+        ],
+        plays: [
+          { name: "天津热带植物观光园", ticket: "门票约 ¥60", walk: "骑行/打车约6–8分钟", hours: "09:00–17:00", desc: "亚洲室内建筑面积居前列的巨型热带雨林玻璃温室，雨林瀑布、奇花异木与四季花海拍照超美，尤其适合冬天。" },
+          { name: "曹庄花卉市场 & 希乐城", ticket: "市场免费逛", walk: "植物园旁", hours: "09:00–17:30", desc: "超大型鲜花多肉与园艺大棚，价格亲民；一旁的希乐城是大型儿童职业体验馆。" }
+        ],
+        tip: "从2号线曹庄站或8号线中北站都能到花卉市场一带，坐8号线新线车厢头部还可透过大玻璃看无人驾驶隧道视角！"
+      },
+      lvshuigongyuan: {
+        id: "lvshuigongyuan",
+        name: "绿水公园",
+        district: "南开区",
+        lines: ["8"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "出站即进南开林荫绿地公园，周边紧连熙悦汇与水西公园湿地",
+        bestTime: "上午或傍晚",
+        duration: "1.5–2 小时",
+        tags: ["城市绿肺", "熙悦汇", "水西公园接驳"],
+        highlight: {
+          title: "绿水公园林荫慢跑 + 熙悦汇吃喝休闲",
+          summary: "车站就设在绿水公园旁，周边居住环境宜人，向西骑行或打车十几分钟可达生态风光绝美的超大水西公园。",
+          bestRoute: "8号线绿水公园站出 → 穿行绿水公园林荫步道 → 顺逛熙悦汇商圈"
+        },
+        foods: [
+          { name: "熙悦汇购物中心餐饮", category: "商圈美食", price: "人均 ¥55", mustOrder: "津菜小馆、火锅串串、轻食简餐", desc: "南开西翼高人气社区商场，饭点选择多且不拥挤。" },
+          { name: "南泥湾路/密云路老社区早点", category: "接地气小吃", price: "人均 ¥12", mustOrder: "老豆腐、锅巴菜、糖果子", desc: "居民楼下的平价津味早点，扎实热乎。" }
+        ],
+        plays: [
+          { name: "绿水公园", ticket: "免费", walk: "出站即达", hours: "全天开放", desc: "树高林密、溪水环绕的敞开式城市公园，跑步、带娃、遛弯都极其舒适。" },
+          { name: "接驳打卡：水西公园大湿地", ticket: "免费", walk: "打车约10分钟", hours: "06:30–20:00", desc: "天津中心城区最大的生态湿地公园之一，芦苇荡与大草坪宛如郊外自然保护区。" }
+        ],
+        tip: "水西公园面积极大，如果周末打算野餐放风筝，从绿水公园站下车再打个起步价过去是最顺路的新走法。"
+      },
+      nanfenglu: {
+        id: "nanfenglu",
+        name: "南丰路",
+        district: "南开区",
+        lines: ["8"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: false,
+        themes: ["美食老街"],
+        tagline: "穿行老南开烟火腹地，步行直切西湖道美食街南口与老城烤鸭店",
+        bestTime: "下午至晚间",
+        duration: "1.5 小时",
+        tags: ["西湖道南口", "老南开烤鸭", "社区老店"],
+        highlight: {
+          title: "西湖道美食街南翼入口 + 老南开熟食早点",
+          summary: "8号线在鞍山西道与天大六里台之间增设的一站，恰巧贴近西湖道美食街南侧与白堤路社区，避开鞍山西道口拥挤直接钻进好吃的街巷。",
+          bestRoute: "8号线南丰路站出 → 沿南丰路北行进西湖道小吃街 → 顺逛周边老铺"
+        },
+        foods: [
+          { name: "南丰路老味烤鸭 & 熟食铺", category: "社区绝味", price: "人均 ¥35", mustOrder: "现片脆皮烤鸭、五香酱鸡、芝麻烧饼", desc: "南丰路周边开了几十年的居民区老字号烤鸭摊与熟食窗口，本地人天天排队斩半只回家加菜。" },
+          { name: "西湖道南侧延续美食（步行可达）", category: "平价小吃", price: "人均 ¥20", mustOrder: "酥皮糖火烧、鲜肉大包、甜品大福", desc: "步行几分钟即汇入西湖道核心小吃流，吃货无需走回头路。" }
+        ],
+        plays: [
+          { name: "老南开市井生活圈漫步", ticket: "免费", walk: "出站即达", hours: "全天", desc: "沿白堤路、南丰路一带散步，充满浓郁老南开大学城生活气息。" },
+          { name: "步行接驳南开大学北门区域", ticket: "按校方预约", walk: "步行约12分钟", hours: "日间", desc: "向南穿过复康路附近街区即可切入高校区。" }
+        ],
+        tip: "从鞍山西道下车逛吃西湖道由北向南走，刚好可以从南丰路站进站坐8号线，一路不走回头路直奔五大道！"
+      },
+      chengdudao: {
+        id: "chengdudao",
+        name: "成都道",
+        district: "和平区",
+        lines: ["8"],
+        extraTransfers: [],
+        transferNote: "8号线最受游客欢迎的站点之一，真正把地铁站开进了五大道核心腹地！",
+        isMustVisit: true,
+        themes: ["百年洋楼", "美食老街"],
+        tagline: "8号线重磅王炸站！地铁直插五大道最中心，出门几步就是民园与庆王府",
+        bestTime: "全天（午后阳光与夜灯俱佳）",
+        duration: "3 小时",
+        tags: ["8号线王牌", "五大道腹地", "民园广场", "疙瘩楼", "必打卡"],
+        highlight: {
+          title: "告别长途步行！零距离直抵民园广场、庆王府与网红桂园",
+          summary: "过去逛五大道常需要从营口道或小白楼走上1公里。2026年底8号线成都道站一开，直接把你送到成都道、重庆道、民园广场正中央！",
+          bestRoute: "8号线成都道站出 → 步行3分钟达民园广场 & 先农大院 → 顺游重庆道庆王府与疙瘩楼"
+        },
+        foods: [
+          { name: "桂园餐厅 & 五大道百年津菜", category: "津味必吃", price: "人均 ¥80", mustOrder: "黑蒜子牛肉粒、八珍豆腐、麻酱菠菜", desc: "就在成都道上，下地铁几乎不用走太远就能排上最火的五大道小洋楼津菜馆。" },
+          { name: "成都道—河北路小洋楼咖啡矩阵", category: "复古下午茶", price: "人均 ¥40", mustOrder: "特调澳白、开心果巴斯克、法式可露丽", desc: "周边每条小道都分布着超高颜值的独栋小洋楼咖啡厅和微醺酒馆。" },
+          { name: "民园广场下沉餐饮与市集小吃", category: "广场逛吃", price: "人均 ¥50", mustOrder: "精酿啤酒、文创冰淇淋、西式简餐", desc: "逛累了直接在罗马柱廊下点杯饮品吹吹风。" }
+        ],
+        plays: [
+          { name: "民园广场（五大道核心地标）", ticket: "广场免费", walk: "出站步行约4分钟", hours: "全天开放", desc: "1920年英租界体育场旧址改建的欧式下沉体育广场，罗马柱廊与中央大草坪超级出片。" },
+          { name: "疙瘩楼（河北路285号）", ticket: "外观免费（内设展馆以现场为准）", walk: "步行约5分钟", hours: "全天外拍", desc: "民国奇特洋楼代表，外墙贴满窑变过火砖、瓷片与珍贵老件，京剧名家马连良曾寓居于此。" },
+          { name: "庆王府 & 先农大院", ticket: "先农大院免费 / 庆王府约 ¥25–40", walk: "步行约5–7分钟", hours: "09:00–17:30", desc: "从成都道向重庆道穿行不过几分钟，一步一栋近代风云人物老宅院。" }
+        ],
+        tip: "现在来逛五大道强推坐8号线到【成都道】下车，从核心辐射四周，比从1号线小白楼或营口道走轻松一半！"
+      },
+      machangdao: {
+        id: "machangdao",
+        name: "马场道",
+        district: "和平区 / 河西区",
+        lines: ["8"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["百年洋楼", "免费场馆"],
+        tagline: "8号线串联五大道南翼！出站拍外大百年欧式钟楼、逛睦南公园与北疆博物院",
+        bestTime: "上午或下午（4–5月赏月季海棠绝佳）",
+        duration: "2–2.5 小时",
+        tags: ["8号线新站", "外大钟楼", "北疆博物院", "睦南公园", "必打卡"],
+        highlight: {
+          title: "马场道欧式学府钟楼 × 北疆博物院百年自然藏馆",
+          summary: "以前去天津外国语大学主楼和北疆博物院得从吴家窑或小白楼走老远，如今8号线直接设站马场道！出站几步就是电影取景圣地和绝美花墙睦南公园。",
+          bestRoute: "8号线马场道站出 → 打卡天外百年钟楼 & 北疆博物院 → 向北穿入睦南公园与大理道"
+        },
+        foods: [
+          { name: "马场道老洋楼西餐与法式烘焙", category: "复古浪漫", price: "人均 ¥85–140", mustOrder: "惠灵顿牛排、红酒慢炖牛腩、手作牛角包", desc: "马场道作为五大道最气派的大道之一，沿街坐落着许多环境静谧高雅的洋楼餐厅。" },
+          { name: "河西马场道地道老津菜", category: "老字号家常", price: "人均 ¥55", mustOrder: "独面筋、老爆三、宫保虾球", desc: "穿进旁边新华路或香港路一带，隐藏着许多老河西食客钟爱的老店。" }
+        ],
+        plays: [
+          { name: "天津外国语大学主楼 & 北疆博物院", ticket: "北疆博物院免费（须提前公众号预约，凭身份证从特定入口进入）", walk: "出站步行约4分钟", hours: "09:00–16:30（周一闭馆）", desc: "建于1914年的北疆博物院是中国最早的博物馆之一，法籍学者桑志华创立，古生物化石与百年实木展柜极具学术与视觉震撼。" },
+          { name: "睦南公园 & 大理道", ticket: "免费", walk: "步行约5分钟", hours: "全天", desc: "春天4月大理道海棠花廊如云似霞，5月睦南公园百余种月季盛开，浪漫到骨子里。" },
+          { name: "原达文士楼 / 干部俱乐部旧址外景", ticket: "街区免费", walk: "马场道沿线", hours: "全天", desc: "百年城堡式德国建筑与林荫洋房群，极适合摄影师漫步取景。" }
+        ],
+        tip: "北疆博物院和天外校园进出往往有独立预约通道，去之前记得在“北疆博物院”官方公众号提前预约门票并核对入馆门岗。"
+      },
+      renmingongyuan: {
+        id: "renmingongyuan",
+        name: "人民公园",
+        district: "河西区",
+        lines: ["8"],
+        extraTransfers: [],
+        transferNote: "",
+        isMustVisit: true,
+        themes: ["免费场馆", "美食老街"],
+        tagline: "8号线直抵清末名园“荣园”正门！游亭台水榭、旁边就是高口碑津菜名店",
+        bestTime: "上午赏园 / 傍晚饭点",
+        duration: "2 小时",
+        tags: ["8号线新站", "百年荣园", "津菜典藏", "必打卡"],
+        highlight: {
+          title: "出站即进百年古典名园“人民公园” + 周边老河西津菜盛宴",
+          summary: "始建于1863年的盐商私家花园“荣园”，是天津闹市中罕见的山水叠石古典名园；8号线让人民公园第一次有了正门直达地铁，逛完出门就是知名津菜馆！",
+          bestRoute: "8号线人民公园站出 → 漫步人民公园山水亭阁 & 藏经阁 → 周边吃津菜典藏等本地老店"
+        },
+        foods: [
+          { name: "津菜典藏（人民公园店）", category: "人气招牌津菜", price: "人均 ¥95", mustOrder: "八珍豆腐、津门罾蹦鲤鱼、老爆三、黑蒜子牛肉", desc: "紧邻人民公园的人气津菜代表门店，环境古色古香，菜品精致正宗，招待亲友非常稳妥。" },
+          { name: "徽州道/永安道老社区美食", category: "平价烟火", price: "人均 ¥35", mustOrder: "老味锅巴菜、炸糕、手擀热面", desc: "绕到公园西门与南门老小区街道，还能找到价格非常亲民的传统早点与拉面馆。" }
+        ],
+        plays: [
+          { name: "天津人民公园（荣园旧址）", ticket: "免费", walk: "出站即达正门", hours: "06:00–21:30", desc: "由清代大盐商耗巨资打造，水系占全园面积三分之一，假山叠石、九曲长桥、水榭凉亭古意盎然，春夏泛舟尤美。" },
+          { name: "海河支流与原德租界老街区漫步", ticket: "免费", walk: "向东步行约8分钟", hours: "全天", desc: "从人民公园走到下瓦房或海河边仅几百米，串联起老河西的园林与水岸风光。" }
+        ],
+        tip: "清晨7–9点人民公园里满是踢毽子、抖空竹、唱大戏、遛鸟的天津爷叔大妈，想感受“哏都”精气神推荐上午来逛。"
+      },
+      tucheng: {
+        id: "tucheng",
+        name: "土城",
+        district: "河西区",
+        lines: ["1", "8"],
+        extraTransfers: [],
+        transferNote: "1号线与8号线通道换乘站，河西中南部居民生活与海河下游接驳节点。",
+        isMustVisit: false,
+        themes: ["美食老街"],
+        tagline: "1/8号线换乘枢纽，藏着大沽南路地道津味餐馆与和悦汇夜市",
+        bestTime: "傍晚至晚间",
+        duration: "1–1.5 小时",
+        tags: ["1/8换乘", "大沽南路美食", "河西老城"],
+        highlight: {
+          title: "1/8号线便捷换乘 + 大沽南路实惠津菜与商业广场",
+          summary: "8号线打通了土城与五大道、南开的直连通道，这里保留着河西老社区的扎实馆子，也是前往海河大直沽一带夜景的便捷节点。",
+          bestRoute: "1/8号线土城站出 → 逛大沽南路/和悦汇吃热乎津菜 → 沿河向直沽桥散步"
+        },
+        foods: [
+          { name: "大沽南路老字号津菜与清真烧烤", category: "老河西口碑", price: "人均 ¥55", mustOrder: "醋溜木须、烧鸡公、炭烤羊肉串", desc: "附近居民晚间聚餐的老阵地，菜量足且接地气。" },
+          { name: "中冶和悦汇商业餐饮", category: "休闲聚餐", price: "人均 ¥60", mustOrder: "创意火锅、烤鱼、饮品甜点", desc: "现代化商业综合体，适合下班或逛完街吃夜宵。" }
+        ],
+        plays: [
+          { name: "土城海河下游水岸漫步", ticket: "免费", walk: "步行约10分钟", hours: "全天", desc: "沿湘江道/解放南路一侧走进海河绿道公园，人少清幽，夜晚直沽桥灯光极具氛围。" },
+          { name: "8号线南下直奔海教园双校区", ticket: "地铁按程计费", walk: "站内换乘", hours: "运营时段", desc: "从1号线市区南下想直接去津南天大南大新校区或咸水沽，可在土城换8号线。" }
+        ],
+        tip: "注意区分地铁【土城】站与河西区【文化中心】，如果去天博、自然博物馆在文化中心下；来土城主要是换乘与大沽南路觅食。"
+      },
+      tiandabeiyang: {
+        id: "tiandabeiyang",
+        name: "天津大学北洋园校区",
+        district: "津南区",
+        lines: ["8"],
+        extraTransfers: [],
+        transferNote: "8号线南段（原6号线二期贯通段）站点，直通天津大学津南新校区。",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "8号线直达天大北洋园！打卡大气现代的郑东图书馆与宣怀广场",
+        bestTime: "全天（春夏秋季校园风景极佳）",
+        duration: "2 小时",
+        tags: ["天大北洋园", "海教园", "网红图书馆"],
+        highlight: {
+          title: "走进占地数千亩的现代学府公园：郑东图书馆 × 青年湖",
+          summary: "2026年8号线全线贯通后，从五大道坐8号线不用换乘直达津南双高校！天大北洋园校区规划极其宏大，红砖灰瓦新中式学院风非常出片。",
+          bestRoute: "8号线天津大学北洋园校区站出 → 打卡北洋广场与宣怀广场 → 环青年湖走到郑东图书馆"
+        },
+        foods: [
+          { name: "天大北洋园食堂 & 学府美食街", category: "平价高校味", price: "人均 ¥20", mustOrder: "校园特色风味窗口、麻辣拌、烤冷面", desc: "海教园高校林立，校外周边商业街物价超级亲民。" },
+          { name: "海教园周边烤肉与铜锅涮", category: "聚餐首选", price: "人均 ¥55", mustOrder: "自助烤肉、手切鲜羊", desc: "大学生周末聚餐热门去处，量大管饱。" }
+        ],
+        plays: [
+          { name: "天大北洋园校区漫游（郑东图书馆外景）", ticket: "免费（校外访客需遵守校方预约政策）", walk: "出站即达校区门前", hours: "日间开放时段", desc: "建筑大师周恺设计的现代中式图书馆及1895建筑长廊，开阔倒影水池与夕阳余晖美不胜收。" },
+          { name: "北洋纪念亭与青年湖生态绿道", ticket: "免费", walk: "校内步行", hours: "日间", desc: "校园水道环绕，野鸭天鹅栖息其间，非常开阔治愈。" }
+        ],
+        tip: "北洋园校区在津南区海河教育园，与卫津路老校区（六里台）相距二十余公里，约校园或与朋友碰面千万别跑错校区！"
+      },
+      nandajinnan: {
+        id: "nandajinnan",
+        name: "南开大学津南校区",
+        district: "津南区",
+        lines: ["8"],
+        extraTransfers: [],
+        transferNote: "8号线海河教育园区核心站，直通南开大学津南新校区。",
+        isMustVisit: false,
+        themes: ["免费场馆"],
+        tagline: "坐8号线打卡南开新百年校园！高颜值梨棠图书馆与开阔新马蹄湖",
+        bestTime: "日间",
+        duration: "2 小时",
+        tags: ["南大津南", "海教园", "现代高校建筑"],
+        highlight: {
+          title: "梨棠图书馆极简美学 + 南开新校区湖畔骑行",
+          summary: "同在8号线上的南开大学津南校区同样极具现代学术气象，中心岛上的梨棠图书馆造型大气，与八里台老校区各有千秋。",
+          bestRoute: "8号线南开大学津南校区站出 → 参观新校门与新校训碑 → 漫步核心水系至梨棠图书馆"
+        },
+        foods: [
+          { name: "海河教育园夜市 & 校园小吃", category: "青春夜市", price: "人均 ¥25", mustOrder: "铁板鱿鱼、鸡蛋汉堡、酸奶大麻花、砂锅米线", desc: "晚上学生们下晚自习聚集的热闹食肆，烟火气十足。" },
+          { name: "津南地道炒菜小馆", category: "实惠中餐", price: "人均 ¥45", mustOrder: "老爆三、红烧小黄鱼、脆皮茄子", desc: "周边商业广场及社区美食，性价比超高。" }
+        ],
+        plays: [
+          { name: "南开大学津南校区（梨棠图书馆/大通学生中心）", ticket: "免费（须提前关注南开大学访客预约规定）", walk: "出站即达校门", hours: "日间开放时段", desc: "校园面积开阔，建筑呈红灰砖院落格局，周恩来政府管理学院及新马蹄湖湿地景色宜人。" },
+          { name: "海河教育园区中央绿廊公园", ticket: "免费", walk: "相邻园区内", hours: "全天", desc: "大面积湿地河道串起多所高校，非常适合骑行吸氧。" }
+        ],
+        tip: "和天大一样，南开大学也有“八里台校区”（7/11号线）与“津南校区”（8号线）之分，进校均需按官方规定预约。"
+      },
+      xianshuiguxi: {
+        id: "xianshuiguxi",
+        name: "咸水沽西",
+        district: "津南区",
+        lines: ["8"],
+        extraTransfers: [],
+        transferNote: "8号线东南端终点站，深入津南区腹地咸水沽镇。",
+        isMustVisit: false,
+        themes: ["美食老街"],
+        tagline: "8号线东南终点站！品小站稻与津南地道贴饽饽熬小鱼、赏海河故道公园",
+        bestTime: "下午至晚间",
+        duration: "2 小时",
+        tags: ["8号线终点", "小站稻故乡", "津南美食", "海河故道"],
+        highlight: {
+          title: "咸水沽老街烟火夜市 + 接驳“津南小江南”海河故道公园",
+          summary: "作为津南区历史名镇，咸水沽保留着浓郁的地方饮食风俗，还能打车去被誉为“津南小江南”的海河故道公园看稻田风景与江南亭台。",
+          bestRoute: "8号线咸水沽西站出 → 打车约10分钟游海河故道公园 → 傍晚逛咸水沽月坛商圈吃夜市"
+        },
+        foods: [
+          { name: "津南贴饽饽熬小鱼 & 小站稻米饭", category: "津南非遗名吃", price: "人均 ¥55", mustOrder: "黄金玉米饼贴锅边炖杂鱼、正宗小站稻新米饭", desc: "天津名米“小站稻”就产在津南，新米油润喷香，配一锅鲜美贴饽饽熬小鱼太绝了。" },
+          { name: "咸水沽月坛商圈 & 本地夜市小吃", category: "市井夜宵", price: "人均 ¥30", mustOrder: "烤面筋、现炸鸡架、老味羊汤烧饼", desc: "没有游客溢价的本地城镇热闹夜市，物美价廉。" }
+        ],
+        plays: [
+          { name: "海河故道公园（津南小江南）", ticket: "免费", walk: "打车约10–15分钟", hours: "全天开放", desc: "古河道遗存改造的生态大公园，桥亭流水、荷塘芦苇，秋天还能在附近看小站稻稻田风景。" },
+          { name: "月坛商厦 & 津南文化中心休闲", ticket: "免费逛街", walk: "打车约6分钟", hours: "09:30–21:30", desc: "咸水沽老牌生活中心，感受天津近郊城镇的慢生活节奏。" }
+        ],
+        tip: "返程回市区坐8号线需要注意咸水沽西站末班车发车时间（平日约22:00左右，周五延长至22:30），看准时间别错过末班车。"
+      }
+    };
+
+    const HIGHLIGHT_THEMES = [
+      { id: "all", label: "全部必去" },
+      { id: "碳水早点", label: "🥐 碳水早点" },
+      { id: "海河夜景", label: "🌉 海河夜景" },
+      { id: "百年洋楼", label: "🏛️ 百年洋楼" },
+      { id: "免费场馆", label: "🏛️ 免费场馆" },
+      { id: "美食老街", label: "🍜 美食老街" },
+      { id: "滨海看海", label: "🌊 滨海看海" }
+    ];
+
+    const CLASSIC_ROUTES = [
+      {
+        id: "classic-1day",
+        badge: "新手首推 · 1天暴走精华",
+        title: "津门经典一日暴走线",
+        duration: "约 10–12 小时",
+        summary: "一口气把天津最出圈的早点烟火、民俗老街、意风浪漫、百年洋楼与海河夜色全部串联，全程地铁+短距离步行，零绕路。",
+        stops: [
+          { lineId: "1", stationId: "xibeijiao", time: "07:30", note: "1号线C口出，吃嘎巴菜、面茶、卷圈、炸糕" },
+          { lineId: "2", stationId: "dongnanjiao", time: "10:00", note: "西南角换2号线，逛古文化街 & 天后宫" },
+          { lineId: "2", stationId: "jianguodao", time: "12:30", note: "2号线1站直达意风区，拍洋楼、逛梁启超故居、吃西餐" },
+          { lineId: "3", stationId: "hepinglu", time: "15:00", note: "至天津站转3号线，打卡瓷房子、张学良故居、买桂顺斋" },
+          { lineId: "1", stationId: "xiaobailou", time: "16:30", note: "营口道换1号线，漫步五大道洋楼群 & 庆王府" },
+          { lineId: "3", stationId: "jinwangguangchang", time: "19:30", note: "直奔津湾广场 & 解放桥、世纪钟看震撼海河夜景" }
+        ]
+      },
+      {
+        id: "deep-2day",
+        badge: "不赶路深度游 · 2天1夜",
+        title: "津城两日深度漫游线",
+        duration: "Day 1 + Day 2",
+        summary: "Day1聚焦海河与老城洋楼漫步，Day2巧用2025新线7号线与11号线，一站串联文化中心四大免费场馆、天大南大与天塔日落。",
+        stops: [
+          { lineId: "2", stationId: "gulou", time: "Day1 上午", note: "鼓楼老城厢、广东会馆听相声 + 古文化街" },
+          { lineId: "1", stationId: "anshandao", time: "Day1 下午", note: "静园与张园沉浸看展，顺逛五大道小白楼" },
+          { lineId: "2", stationId: "tianjinzhan", time: "Day1 夜晚", note: "世纪钟、解放桥与海河游船夜游" },
+          { lineId: "6", stationId: "wenhuazhongxin", time: "Day2 上午", note: "免费逛天津自然博物馆、天津博物馆 + 万象城午饭" },
+          { lineId: "7", stationId: "nanda", time: "Day2 下午", note: "11号线直达南大八里台 & 7号线一站天大六里台漫步" },
+          { lineId: "3", stationId: "tianta", time: "Day2 傍晚", note: "水上公园散步后，傍晚登天塔俯瞰日落全城亮灯" }
+        ]
+      },
+      {
+        id: "foodie-carb",
+        badge: "纯吃货专用 · 全天狂炫",
+        title: "吃货碳水逛吃线",
+        duration: "全天 5 顿节奏",
+        summary: "专为碳水与津菜胃设计：从早晨洪湖里/西北角的豆皮锅巴菜，到中午鼓楼老字号、傍晚西湖道排队小吃，再到半夜万德庄夜宵。",
+        stops: [
+          { lineId: "1", stationId: "honghuli", time: "07:00 早1", note: "洪湖里清真社区早点，错峰喝浆子吃大饼夹一切" },
+          { lineId: "1", stationId: "xibeijiao", time: "08:30 早2", note: "西北角补齐正宗锅巴菜、双料面茶与二姐炸糕" },
+          { lineId: "2", stationId: "gulou", time: "12:00 午饭", note: "鼓楼/南市周边吃罾蹦鲤鱼、老爆三与龙嘴茶汤" },
+          { lineId: "6", stationId: "anshanxidao", time: "16:00 加餐", note: "西湖道美食街炫糖火烧、肉松驴打滚、老王豆皮" },
+          { lineId: "1", stationId: "yingkoudao", time: "18:30 晚饭", note: "滨江道吃鲜活海鲜、桂园餐厅黑蒜子牛肉粒" },
+          { lineId: "1", stationId: "haiguangsi", time: "21:30 夜宵", note: "海光寺万德庄大街烧烤烤冷面砂锅收尾" }
+        ]
+      },
+      {
+        id: "binhai-sea",
+        badge: "9号线轻轨专线 · 滨海1日",
+        title: "滨海一日看海线（9号线）",
+        duration: "约 8–10 小时",
+        summary: "从市区天津站搭上9号线直奔渤海之滨！看最美科幻图书馆、海上故宫海洋博物馆、吃肥美皮皮虾螃蟹，傍晚迎海风看日落。",
+        stops: [
+          { lineId: "9", stationId: "tianjinzhan", time: "08:30 乘车", note: "天津站乘9号线东海路方向（也可在直沽站5转9上车）" },
+          { lineId: "9", stationId: "shiminguangchang", time: "10:00 看馆", note: "打卡网红“滨海之眼”图书馆，随后转车直达国家海洋博物馆" },
+          { lineId: "9", stationId: "donghailu", time: "15:00 看海", note: "9号线终点出站打车10分钟到东疆亲海公园栈道踏浪喂海鸥" },
+          { lineId: "9", stationId: "tanggu", time: "17:30 炫海鲜", note: "返程塘沽站下，逛海河外滩、大快朵颐渤海湾皮皮虾和贴饽饽熬小鱼" }
+        ]
+      },
+      {
+        id: "line8-wudadao",
+        badge: "2026.11新线 · 无人驾驶直达",
+        title: "8号线全自动无人驾驶 · 五大道×高校漫游线",
+        duration: "约 8–10 小时",
+        summary: "乘坐新开通的8号线全自动无人驾驶列车一线到底，早上看植物园或炫西湖道，中午直插五大道核心成都道，下午逛人民公园、吃地道津菜。",
+        stops: [
+          { lineId: "8", stationId: "zhongbei", time: "09:30 花海", note: "中北站出发逛热带植物观光园/曹庄花卉（或从西湖道直接上车）" },
+          { lineId: "8", stationId: "anshanxidao", time: "11:00 逛吃", note: "下车顺走西湖道吃糖火烧、老王豆皮和肉松驴打滚" },
+          { lineId: "8", stationId: "tianda", time: "12:30 校园", note: "经停天津大学六里台漫步敬业湖、北洋广场" },
+          { lineId: "8", stationId: "chengdudao", time: "14:00 五大道", note: "零步行绕路直达民园广场、庆王府、疙瘩楼与桂园" },
+          { lineId: "8", stationId: "machangdao", time: "16:00 博物", note: "马场道拍外大欧式钟楼、北疆博物院与睦南公园" },
+          { lineId: "8", stationId: "renmingongyuan", time: "17:30 收官", note: "逛百年荣园人民公园，晚饭就在旁边的津菜典藏大快朵颐" }
+        ]
+      }
+    ];
+
+    // Safe Storage Wrapper
+    const STORAGE_KEY = "tj_metro_itinerary_v1";
+    function loadItinerary() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed.filter(item => item && STATIONS[item.stationId]);
+        }
+      } catch (e) {}
+      return [];
+    }
+    function saveItinerary(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    const state = {
+      view: "explore", // explore | highlights | routes | itinerary
+      activeLineId: "1",
+      activeStationId: "xibeijiao",
+      lineOnlyMustVisit: false,
+      detailFilter: "all", // all | food | play
+      highlightTheme: "all",
+      searchQuery: "",
+      itinerary: loadItinerary() // [{ stationId, lineId, done }]
+    };
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getLineById(lineId) {
+      return LINES.find(l => l.id === lineId) || LINES[0];
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2200);
+    }
+
+    function updateItineraryBadge() {
+      document.getElementById("itineraryCountBadge").textContent = String(state.itinerary.length);
+    }
+
+    function isInItinerary(stationId) {
+      return state.itinerary.some(item => item.stationId === stationId);
+    }
+
+    function toggleItinerary(stationId, lineId) {
+      const idx = state.itinerary.findIndex(item => item.stationId === stationId);
+      const st = STATIONS[stationId];
+      if (!st) return;
+      if (idx >= 0) {
+        state.itinerary.splice(idx, 1);
+        showToast(`已从行程单移除「${st.name}站」`);
+      } else {
+        state.itinerary.push({
+          stationId,
+          lineId: lineId || st.lines[0],
+          done: false
+        });
+        showToast(`已将「${st.name}站」加入我的行程单`);
+      }
+      saveItinerary(state.itinerary);
+      updateItineraryBadge();
+      render();
+    }
+
+    function navigateToStation(stationId, lineId) {
+      const st = STATIONS[stationId];
+      if (!st) return;
+      const targetLineId = lineId && st.lines.includes(lineId) ? lineId : st.lines[0];
+      state.view = "explore";
+      state.activeLineId = targetLineId;
+      state.activeStationId = stationId;
+      state.lineOnlyMustVisit = false;
+      state.detailFilter = "all";
+      state.searchQuery = "";
+      const input = document.getElementById("searchInput");
+      if (input) input.value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderLineBadge(lineId, interactive = true) {
+      const line = getLineById(lineId);
+      const baseStyle = `background-color:${line.color};color:${line.badgeText};`;
+      if (interactive) {
+        return `<button type="button" data-jump-line="${esc(line.id)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer hover:opacity-90 transition" style="${baseStyle}">${esc(line.name)} →</button>`;
+      }
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold" style="${baseStyle}">${esc(line.name)}</span>`;
+    }
+
+    function renderSearchResults() {
+      const panel = document.getElementById("searchResultsPanel");
+      const grid = document.getElementById("searchResultsGrid");
+      const title = document.getElementById("searchResultsTitle");
+      const q = state.searchQuery.trim().toLowerCase();
+
+      if (!q) {
+        panel.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+
+      const matches = [];
+      Object.values(STATIONS).forEach(st => {
+        const haystacks = [
+          st.name,
+          st.district,
+          st.tagline,
+          ...st.tags,
+          st.highlight.title,
+          st.highlight.summary,
+          st.tip,
+          ...st.foods.map(f => `${f.name} ${f.mustOrder} ${f.desc}`),
+          ...st.plays.map(p => `${p.name} ${p.desc}`)
+        ].join(" ").toLowerCase();
+
+        if (haystacks.includes(q)) {
+          let matchReason = st.highlight.title;
+          const foodHit = st.foods.find(f => (`${f.name} ${f.mustOrder} ${f.desc}`).toLowerCase().includes(q));
+          const playHit = st.plays.find(p => (`${p.name} ${p.desc}`).toLowerCase().includes(q));
+          if (foodHit) matchReason = `🍽️ 美食匹配：${foodHit.name}（${foodHit.mustOrder}）`;
+          else if (playHit) matchReason = `🎡 游玩匹配：${playHit.name}`;
+          matches.push({ st, matchReason });
+        }
+      });
+
+      panel.classList.remove("hidden");
+      title.textContent = `搜索 “${state.searchQuery.trim()}” 找到 ${matches.length} 个相关站点`;
+
+      if (matches.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-xs text-[var(--muted-foreground)] py-4 text-center">
+            未找到直接匹配的站点或特色项，试试搜“西北角”“锅巴菜”“五大道”“瓷房子”“海鲜”“海洋博物馆”。
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = matches.map(({ st, matchReason }) => {
+        const primaryLine = getLineById(st.lines[0]);
+        return `
+          <button type="button" data-open-station="${esc(st.id)}" data-open-line="${esc(primaryLine.id)}" class="text-left p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-bold text-sm truncate">${esc(st.name)}</span>
+                ${st.isMustVisit ? `<span class="px-1.5 py-0.5 rounded text-xs font-semibold bg-[var(--warning)] text-[#1a1400]">★ 重点</span>` : ""}
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)] shrink-0">${esc(st.district)}</span>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              ${st.lines.map(lid => renderLineBadge(lid, false)).join("")}
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${esc(matchReason)}</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderExploreView() {
+      const line = getLineById(state.activeLineId);
+      if (!line.stationIds.includes(state.activeStationId)) {
+        state.activeStationId = line.stationIds[0];
+      }
+
+      const visibleStationIds = state.lineOnlyMustVisit
+        ? line.stationIds.filter(id => STATIONS[id].isMustVisit)
+        : line.stationIds;
+
+      if (visibleStationIds.length > 0 && !visibleStationIds.includes(state.activeStationId)) {
+        state.activeStationId = visibleStationIds[0];
+      }
+
+      const currentIdx = line.stationIds.indexOf(state.activeStationId);
+      const prevStationId = currentIdx > 0 ? line.stationIds[currentIdx - 1] : null;
+      const nextStationId = currentIdx < line.stationIds.length - 1 ? line.stationIds[currentIdx + 1] : null;
+      const st = STATIONS[state.activeStationId];
+      const saved = isInItinerary(st.id);
+
+      const lineSelectorHtml = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+            ${LINES.map(l => {
+              const active = l.id === line.id;
+              return `
+                <button
+                  type="button"
+                  data-select-line="${esc(l.id)}"
+                  class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer shrink-0 ${
+                    active
+                      ? "border-[var(--primary)] bg-[var(--secondary)] text-[var(--foreground)]"
+                      : "border-[var(--card-border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  }"
+                >
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${l.color};"></span>
+                  <span>${esc(l.name)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-md font-semibold" style="background-color:${line.color};color:${line.badgeText};">${esc(line.name)}</span>
+              <span class="font-medium truncate">${esc(line.theme)}</span>
+              <span class="text-[var(--muted-foreground)] shrink-0">(${line.stationIds.length}站)</span>
+            </div>
+            <button
+              type="button"
+              id="toggleMustVisitBtn"
+              class="px-2.5 py-1 rounded-lg border text-xs font-medium transition cursor-pointer ${
+                state.lineOnlyMustVisit
+                  ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+                  : "bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--card-border)] hover:text-[var(--foreground)]"
+              }"
+            >
+              ${state.lineOnlyMustVisit ? "✓ 仅看 ★ 重点推荐" : "☆ 筛选 ★ 重点推荐"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Mobile Horizontal Station Strip (< lg)
+      const mobileRailHtml = `
+        <div class="lg:hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>左右滑动切换本站线路站点</span>
+            <span>点击站名看详情</span>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
+            ${visibleStationIds.length === 0
+              ? `<span class="text-xs text-[var(--muted-foreground)] py-1">本线暂无标星站点</span>`
+              : visibleStationIds.map((sid, idx) => {
+                  const s = STATIONS[sid];
+                  const isSel = sid === st.id;
+                  const transferCount = s.lines.length - 1 + s.extraTransfers.length;
+                  return `
+                    <div class="inline-flex items-center">
+                      <button
+                        type="button"
+                        data-select-station="${esc(sid)}"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                          isSel
+                            ? "text-[var(--primary-foreground)] border-transparent shadow-sm"
+                            : "bg-[var(--content)] text-[var(--foreground)] border-[var(--card-border)]"
+                        }"
+                        style="${isSel ? `background-color:${line.color};color:${line.badgeText};` : ""}"
+                      >
+                        ${s.isMustVisit ? `<span>★</span>` : `<span class="w-2 h-2 rounded-full" style="background-color:${isSel ? line.badgeText : line.color};"></span>`}
+                        <span>${esc(s.name)}</span>
+                        ${transferCount > 0 ? `<span class="opacity-80 text-xs">⇄</span>` : ""}
+                      </button>
+                      ${idx < visibleStationIds.length - 1 ? `<span class="w-3 h-0.5 mx-0.5 shrink-0" style="background-color:${line.color};opacity:0.5;"></span>` : ""}
+                    </div>
+                  `;
+                }).join("")
+            }
+          </div>
+        </div>
+      `;
+
+      // Desktop Vertical Metro Track (lg+)
+      const desktopRailHtml = `
+        <aside class="hidden lg:block bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 h-fit lg:sticky lg:top-4">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-[var(--card-border)]">
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background-color:${line.color};"></span>
+              <span>${esc(line.name)}站点清单</span>
+            </h2>
+            <span class="text-xs text-[var(--muted-foreground)]">${visibleStationIds.length} 站</span>
+          </div>
+          <div class="station-scroll max-h-[68vh] overflow-y-auto pr-1 space-y-1">
+            ${visibleStationIds.length === 0
+              ? `<p class="text-xs text-[var(--muted-foreground)] py-6 text-center">该线路当前筛选下暂无站点</p>`
+              : visibleStationIds.map((sid, idx) => {
+                  const s = STATIONS[sid];
+                  const isSel = sid === st.id;
+                  const otherLines = s.lines.filter(id => id !== line.id);
+                  const allOtherLabels = [...otherLines.map(id => getLineById(id).name), ...s.extraTransfers];
+                  return `
+                    <button
+                      type="button"
+                      data-select-station="${esc(sid)}"
+                      class="w-full text-left relative flex items-start gap-3 p-2.5 rounded-xl transition cursor-pointer ${
+                        isSel
+                          ? "bg-[var(--secondary)] border border-[var(--primary)]"
+                          : "hover:bg-[var(--content)] border border-transparent"
+                      }"
+                    >
+                      <div class="relative flex flex-col items-center self-stretch pt-1 shrink-0 w-4">
+                        ${idx > 0 ? `<span class="w-0.5 h-3 -mt-3 mb-0.5" style="background-color:${line.color};opacity:0.45;"></span>` : ""}
+                        <span
+                          class="w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0"
+                          style="border-color:${line.color};background-color:${isSel ? line.color : "var(--card)"};"
+                        ></span>
+                        ${idx < visibleStationIds.length - 1 ? `<span class="w-0.5 flex-1 mt-0.5 min-h-[16px]" style="background-color:${line.color};opacity:0.45;"></span>` : ""}
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="text-sm font-bold truncate">${esc(s.name)}</span>
+                          ${s.isMustVisit ? `<span class="px-1.5 py-0.5 rounded text-xs font-semibold bg-[var(--warning)] text-[#1a1400] shrink-0">★ 重点</span>` : ""}
+                        </div>
+                        <p class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${esc(s.district)}${allOtherLabels.length ? ` · 换 ${esc(allOtherLabels.join("/"))}` : ""}</p>
+                      </div>
+                    </button>
+                  `;
+                }).join("")
+            }
+          </div>
+        </aside>
+      `;
+
+      const otherTransferLines = st.lines.filter(id => id !== line.id);
+      const showFood = state.detailFilter === "all" || state.detailFilter === "food";
+      const showPlay = state.detailFilter === "all" || state.detailFilter === "play";
+
+      const detailHtml = `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-5 min-w-0">
+          <!-- Station Header -->
+          <div class="space-y-3 pb-4 border-b border-[var(--card-border)]">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-xs font-semibold" style="background-color:${line.color};color:${line.badgeText};">${esc(line.name)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-xs bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${esc(st.district)}</span>
+                  ${st.isMustVisit ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--warning)] text-[#1a1400]">★ 重点推荐站</span>` : ""}
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight">${esc(st.name)}站</h2>
+                <p class="text-sm text-[var(--muted-foreground)]">${esc(st.tagline)}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  data-toggle-itinerary="${esc(st.id)}"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                    saved
+                      ? "bg-[var(--success)] text-white"
+                      : "bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
+                  }"
+                >
+                  <span>${saved ? "✓ 已在行程" : "+ 加入行程"}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Meta Info & Prev/Next Stepper -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+                  🕒 最佳时段：<strong>${esc(st.bestTime)}</strong>
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+                  ⏱️ 建议游玩：<strong>${esc(st.duration)}</strong>
+                </span>
+                ${st.tags.map(t => `<span class="px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">#${esc(t)}</span>`).join("")}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  ${prevStationId ? `data-select-station="${esc(prevStationId)}"` : "disabled"}
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--card-border)] ${
+                    prevStationId ? "bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer" : "opacity-40 cursor-not-allowed"
+                  }"
+                >
+                  ← ${prevStationId ? esc(STATIONS[prevStationId].name) : "起点"}
+                </button>
+                <button
+                  type="button"
+                  ${nextStationId ? `data-select-station="${esc(nextStationId)}"` : "disabled"}
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--card-border)] ${
+                    nextStationId ? "bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer" : "opacity-40 cursor-not-allowed"
+                  }"
+                >
+                  ${nextStationId ? esc(STATIONS[nextStationId].name) : "终点"} →
+                </button>
+              </div>
+            </div>
+
+            <!-- Transfer Links -->
+            ${(otherTransferLines.length > 0 || st.extraTransfers.length > 0 || st.transferNote) ? `
+              <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-semibold text-[var(--muted-foreground)]">换乘直跳：</span>
+                  ${otherTransferLines.map(lid => renderLineBadge(lid, true)).join("")}
+                  ${st.extraTransfers.map(label => `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">可换 ${esc(label)}</span>`).join("")}
+                </div>
+                ${st.transferNote ? `<p class="text-xs text-[var(--muted-foreground)]">ℹ️ ${esc(st.transferNote)}</p>` : ""}
+              </div>
+            ` : ""}
+          </div>
+
+          <!-- Highlight Featured Box -->
+          <div class="p-4 rounded-2xl border border-[var(--border)] space-y-2" style="background-color:var(--content);background-color:color-mix(in srgb, ${line.color} 10%, var(--card));">
+            <div class="flex items-center gap-2 text-xs font-bold text-[var(--muted-foreground)]">
+              <span class="px-2 py-0.5 rounded-md text-xs font-semibold" style="background-color:${line.color};color:${line.badgeText};">本站重点推荐</span>
+              <span>CORE HIGHLIGHT</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold">${esc(st.highlight.title)}</h3>
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${esc(st.highlight.summary)}</p>
+            <div class="pt-1 text-xs text-[var(--muted-foreground)] flex items-start gap-1.5">
+              <span class="font-semibold text-[var(--foreground)] shrink-0">🧭 最优动线：</span>
+              <span>${esc(st.highlight.bestRoute)}</span>
+            </div>
+          </div>
+
+          <!-- Content Sub-Filter -->
+          <div class="flex items-center gap-2">
+            <button type="button" data-detail-filter="all" class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition ${state.detailFilter === "all" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]"}">全部攻略</button>
+            <button type="button" data-detail-filter="food" class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition ${state.detailFilter === "food" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]"}">🍽️ 本站美食 (${st.foods.length})</button>
+            <button type="button" data-detail-filter="play" class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition ${state.detailFilter === "play" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]"}">🎡 游玩项目 (${st.plays.length})</button>
+          </div>
+
+          <!-- Foods Section -->
+          ${showFood ? `
+            <div class="space-y-3">
+              <h3 class="text-base font-bold flex items-center gap-2">
+                <span>🍽️ 本站美食推荐</span>
+                <span class="text-xs font-normal text-[var(--muted-foreground)]">地道津味 / 周边高口碑好店</span>
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${st.foods.map(f => `
+                  <article class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2 flex flex-col justify-between">
+                    <div class="space-y-1.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <h4 class="text-sm font-bold">${esc(f.name)}</h4>
+                        <span class="px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">${esc(f.price)}</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${esc(f.category)}</span>
+                      </div>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(f.desc)}</p>
+                    </div>
+                    <div class="pt-2 border-t border-[var(--card-border)] text-xs">
+                      <span class="font-semibold text-[var(--foreground)]">必点招牌：</span>
+                      <span class="text-[var(--muted-foreground)]">${esc(f.mustOrder)}</span>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Plays Section -->
+          ${showPlay ? `
+            <div class="space-y-3">
+              <h3 class="text-base font-bold flex items-center gap-2">
+                <span>🎡 周边游玩项目</span>
+                <span class="text-xs font-normal text-[var(--muted-foreground)]">含步行距离、门票与闭馆贴士</span>
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${st.plays.map(p => {
+                  const isFree = p.ticket.includes("免费");
+                  return `
+                    <article class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <h4 class="text-sm font-bold">${esc(p.name)}</h4>
+                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold shrink-0 ${
+                          isFree ? "bg-[var(--success)] text-white" : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
+                        }">${esc(p.ticket)}</span>
+                      </div>
+                      <div class="flex flex-wrap gap-2 text-xs text-[var(--muted-foreground)]">
+                        <span>🚶 ${esc(p.walk)}</span>
+                        <span>·</span>
+                        <span>🕒 ${esc(p.hours)}</span>
+                      </div>
+                      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(p.desc)}</p>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Local Tip Callout -->
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--border)] flex items-start gap-2.5 text-xs sm:text-sm">
+            <span class="shrink-0 mt-0.5">💡</span>
+            <div>
+              <span class="font-bold">本地人避坑贴士：</span>
+              <span class="text-[var(--muted-foreground)]">${esc(st.tip)}</span>
+            </div>
+          </div>
+        </section>
+      `;
+
+      return `
+        <div class="space-y-4">
+          ${lineSelectorHtml}
+          ${mobileRailHtml}
+          <div class="grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)] gap-4 items-start">
+            ${desktopRailHtml}
+            ${detailHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHighlightsView() {
+      const mustStations = Object.values(STATIONS).filter(st => st.isMustVisit);
+      const filtered = state.highlightTheme === "all"
+        ? mustStations
+        : mustStations.filter(st => st.themes.includes(state.highlightTheme));
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold">⭐ 天津地铁全城重点推荐榜</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">严选 ${mustStations.length} 个最值得一去的核心站点，按主题筛选直跳详情</p>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)]">当前展示 ${filtered.length} 站</span>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap pt-1">
+              ${HIGHLIGHT_THEMES.map(t => {
+                const active = state.highlightTheme === t.id;
+                return `
+                  <button
+                    type="button"
+                    data-highlight-theme="${esc(t.id)}"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                      active
+                        ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                        : "bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)] hover:text-[var(--foreground)]"
+                    }"
+                  >
+                    ${esc(t.label)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            ${filtered.map(st => {
+              const saved = isInItinerary(st.id);
+              return `
+                <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <h3 class="text-base font-bold">${esc(st.name)}站</h3>
+                          <span class="text-xs text-[var(--muted-foreground)]">${esc(st.district)}</span>
+                        </div>
+                        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(st.bestTime)} · ${esc(st.duration)}</p>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--warning)] text-[#1a1400] shrink-0">★ 重点</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5">
+                      ${st.lines.map(lid => renderLineBadge(lid, false)).join("")}
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1">
+                      <p class="text-xs font-bold">${esc(st.highlight.title)}</p>
+                      <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${esc(st.highlight.summary)}</p>
+                    </div>
+
+                    <div class="space-y-1 text-xs">
+                      <p class="truncate"><span class="font-semibold">🍽️ 必吃：</span><span class="text-[var(--muted-foreground)]">${esc(st.foods.slice(0, 2).map(f => f.name).join("、"))}</span></p>
+                      <p class="truncate"><span class="font-semibold">🎡 必玩：</span><span class="text-[var(--muted-foreground)]">${esc(st.plays.slice(0, 2).map(p => p.name).join("、"))}</span></p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2 pt-2 border-t border-[var(--card-border)]">
+                    <button
+                      type="button"
+                      data-open-station="${esc(st.id)}"
+                      data-open-line="${esc(st.lines[0])}"
+                      class="flex-1 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer"
+                    >
+                      查看站内攻略
+                    </button>
+                    <button
+                      type="button"
+                      data-toggle-itinerary="${esc(st.id)}"
+                      class="px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                        saved
+                          ? "bg-[var(--success)] text-white border-[var(--success)]"
+                          : "bg-[var(--content)] text-[var(--foreground)] border-[var(--card-border)]"
+                      }"
+                    >
+                      ${saved ? "✓ 已收" : "+ 行程"}
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRoutesView() {
+      return `
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4">
+            <h2 class="text-base sm:text-lg font-bold">🗺️ 经典地铁串联路线（点击站点直查美食与玩乐）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">顺着地铁方向不走回头路，支持一键将整条路线加入你的行程单</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            ${CLASSIC_ROUTES.map(route => `
+              <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${esc(route.badge)}</span>
+                    <span class="text-xs text-[var(--muted-foreground)]">⏱️ ${esc(route.duration)}</span>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold">${esc(route.title)}</h3>
+                    <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 leading-relaxed">${esc(route.summary)}</p>
+                  </div>
+
+                  <div class="space-y-2 pt-1">
+                    ${route.stops.map((stop, idx) => {
+                      const st = STATIONS[stop.stationId];
+                      const line = getLineById(stop.lineId);
+                      return `
+                        <button
+                          type="button"
+                          data-open-station="${esc(stop.stationId)}"
+                          data-open-line="${esc(stop.lineId)}"
+                          class="w-full text-left flex items-start gap-3 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer"
+                        >
+                          <div class="flex flex-col items-center shrink-0 pt-0.5">
+                            <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center" style="background-color:${line.color};color:${line.badgeText};">${idx + 1}</span>
+                          </div>
+                          <div class="min-w-0 flex-1 space-y-0.5">
+                            <div class="flex flex-wrap items-center justify-between gap-1">
+                              <div class="flex items-center gap-1.5">
+                                <span class="text-sm font-bold">${esc(st.name)}站</span>
+                                <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${esc(line.name)}</span>
+                              </div>
+                              <span class="text-xs font-medium text-[var(--muted-foreground)]">${esc(stop.time)}</span>
+                            </div>
+                            <p class="text-xs text-[var(--muted-foreground)]">${esc(stop.note)}</p>
+                          </div>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  data-add-route="${esc(route.id)}"
+                  class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer"
+                >
+                  + 一键将本路线全部站点加入我的行程单
+                </button>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderItineraryView() {
+      const doneCount = state.itinerary.filter(i => i.done).length;
+      return `
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold">🎒 我的天津地铁行程单</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                共收藏 ${state.itinerary.length} 站 · 已打卡 ${doneCount} 站（自动保存在当前浏览器）
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${state.itinerary.length > 0 ? `
+                <button type="button" id="copyItineraryBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">📋 复制行程文本</button>
+                <button type="button" id="clearItineraryBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--content)] text-[var(--error)] border border-[var(--card-border)] cursor-pointer">清空行程</button>
+              ` : ""}
+            </div>
+          </div>
+
+          ${state.itinerary.length === 0 ? `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center space-y-3">
+              <p class="text-sm font-semibold">你的行程单还是空的</p>
+              <p class="text-xs text-[var(--muted-foreground)]">去「沿线逐站逛」或「经典串联路线」挑选喜欢的地铁站加入吧！</p>
+              <div class="flex justify-center gap-2 pt-2">
+                <button type="button" data-view="explore" class="view-jump px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">去挑地铁站</button>
+                <button type="button" data-view="routes" class="view-jump px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">套用经典路线</button>
+              </div>
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${state.itinerary.map((item, idx) => {
+                const st = STATIONS[item.stationId];
+                const line = getLineById(item.lineId || st.lines[0]);
+                return `
+                  <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 ${item.done ? "opacity-75" : ""}">
+                    <div class="flex items-start gap-3 min-w-0 flex-1">
+                      <input
+                        type="checkbox"
+                        data-check-itinerary="${idx}"
+                        ${item.done ? "checked" : ""}
+                        class="mt-1 w-4 h-4 accent-[var(--success)] cursor-pointer shrink-0"
+                      />
+                      <div class="min-w-0 flex-1 space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="px-2 py-0.5 rounded-md text-xs font-semibold" style="background-color:${line.color};color:${line.badgeText};">${esc(line.name)}</span>
+                          <button type="button" data-open-station="${esc(st.id)}" data-open-line="${esc(line.id)}" class="text-sm sm:text-base font-bold hover:underline cursor-pointer ${item.done ? "line-through" : ""}">${esc(st.name)}站</button>
+                          <span class="text-xs text-[var(--muted-foreground)]">${esc(st.district)}</span>
+                        </div>
+                        <p class="text-xs text-[var(--muted-foreground)] truncate">⭐ ${esc(st.highlight.title)} · 🍽️ ${esc(st.foods[0].name)}</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-move-up="${idx}" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-[var(--content)] border border-[var(--card-border)] ${idx === 0 ? "opacity-30 cursor-not-allowed" : "cursor-pointer"}" title="上移">↑</button>
+                      <button type="button" data-move-down="${idx}" ${idx === state.itinerary.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-[var(--content)] border border-[var(--card-border)] ${idx === state.itinerary.length - 1 ? "opacity-30 cursor-not-allowed" : "cursor-pointer"}" title="下移">↓</button>
+                      <button type="button" data-open-station="${esc(st.id)}" data-open-line="${esc(line.id)}" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">攻略</button>
+                      <button type="button" data-remove-itinerary="${idx}" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[var(--content)] text-[var(--error)] border border-[var(--card-border)] cursor-pointer">移除</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function render() {
+      // Update top nav active styles
+      document.querySelectorAll(".view-tab").forEach(btn => {
+        const active = btn.dataset.view === state.view;
+        btn.className = `view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+          active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--card-border)]"
+        }`;
+      });
+
+      updateItineraryBadge();
+      renderSearchResults();
+
+      const main = document.getElementById("mainView");
+      if (state.view === "explore") main.innerHTML = renderExploreView();
+      else if (state.view === "highlights") main.innerHTML = renderHighlightsView();
+      else if (state.view === "routes") main.innerHTML = renderRoutesView();
+      else if (state.view === "itinerary") main.innerHTML = renderItineraryView();
+    }
+
+    // Global Event Delegation
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("button, input[type='checkbox']");
+      if (!target) return;
+
+      if (target.classList.contains("view-tab") || target.classList.contains("view-jump")) {
+        state.view = target.dataset.view;
+        render();
+        return;
+      }
+
+      if (target.id === "quickItineraryBtn") {
+        state.view = "itinerary";
+        render();
+        return;
+      }
+
+      if (target.id === "clearSearchBtn" || target.id === "closeSearchBtn") {
+        state.searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("clearSearchBtn").classList.add("hidden");
+        renderSearchResults();
+        return;
+      }
+
+      if (target.dataset.selectLine) {
+        const nextLineId = target.dataset.selectLine;
+        state.activeLineId = nextLineId;
+        const nextLine = getLineById(nextLineId);
+        if (!nextLine.stationIds.includes(state.activeStationId)) {
+          state.activeStationId = nextLine.stationIds[0];
+        }
+        state.detailFilter = "all";
+        render();
+        return;
+      }
+
+      if (target.dataset.selectStation) {
+        state.activeStationId = target.dataset.selectStation;
+        state.detailFilter = "all";
+        render();
+        return;
+      }
+
+      if (target.dataset.jumpLine) {
+        const lid = target.dataset.jumpLine;
+        const line = getLineById(lid);
+        state.activeLineId = lid;
+        if (!line.stationIds.includes(state.activeStationId)) {
+          state.activeStationId = line.stationIds[0];
+        }
+        showToast(`已切换至 ${line.name}`);
+        render();
+        return;
+      }
+
+      if (target.id === "toggleMustVisitBtn") {
+        state.lineOnlyMustVisit = !state.lineOnlyMustVisit;
+        render();
+        return;
+      }
+
+      if (target.dataset.detailFilter) {
+        state.detailFilter = target.dataset.detailFilter;
+        render();
+        return;
+      }
+
+      if (target.dataset.highlightTheme) {
+        state.highlightTheme = target.dataset.highlightTheme;
+        render();
+        return;
+      }
+
+      if (target.dataset.openStation) {
+        navigateToStation(target.dataset.openStation, target.dataset.openLine);
+        return;
+      }
+
+      if (target.dataset.toggleItinerary) {
+        const sid = target.dataset.toggleItinerary;
+        toggleItinerary(sid, state.activeLineId);
+        return;
+      }
+
+      if (target.dataset.addRoute) {
+        const route = CLASSIC_ROUTES.find(r => r.id === target.dataset.addRoute);
+        if (!route) return;
+        let added = 0;
+        route.stops.forEach(stop => {
+          if (!isInItinerary(stop.stationId)) {
+            state.itinerary.push({
+              stationId: stop.stationId,
+              lineId: stop.lineId,
+              done: false
+            });
+            added++;
+          }
+        });
+        saveItinerary(state.itinerary);
+        updateItineraryBadge();
+        showToast(added > 0 ? `已加入路线「${route.title}」的 ${added} 个站点` : "该路线所有站点已在你的行程单中");
+        return;
+      }
+
+      if (target.dataset.checkItinerary !== undefined) {
+        const idx = Number(target.dataset.checkItinerary);
+        if (state.itinerary[idx]) {
+          state.itinerary[idx].done = target.checked;
+          saveItinerary(state.itinerary);
+          render();
+        }
+        return;
+      }
+
+      if (target.dataset.moveUp !== undefined) {
+        const idx = Number(target.dataset.moveUp);
+        if (idx > 0) {
+          const temp = state.itinerary[idx - 1];
+          state.itinerary[idx - 1] = state.itinerary[idx];
+          state.itinerary[idx] = temp;
+          saveItinerary(state.itinerary);
+          render();
+        }
+        return;
+      }
+
+      if (target.dataset.moveDown !== undefined) {
+        const idx = Number(target.dataset.moveDown);
+        if (idx < state.itinerary.length - 1) {
+          const temp = state.itinerary[idx + 1];
+          state.itinerary[idx + 1] = state.itinerary[idx];
+          state.itinerary[idx] = temp;
+          saveItinerary(state.itinerary);
+          render();
+        }
+        return;
+      }
+
+      if (target.dataset.removeItinerary !== undefined) {
+        const idx = Number(target.dataset.removeItinerary);
+        state.itinerary.splice(idx, 1);
+        saveItinerary(state.itinerary);
+        render();
+        return;
+      }
+
+      if (target.id === "clearItineraryBtn") {
+        state.itinerary = [];
+        saveItinerary(state.itinerary);
+        showToast("行程单已清空");
+        render();
+        return;
+      }
+
+      if (target.id === "copyItineraryBtn") {
+        const linesText = state.itinerary.map((item, idx) => {
+          const st = STATIONS[item.stationId];
+          const line = getLineById(item.lineId || st.lines[0]);
+          return `${idx + 1}. [${item.done ? "✓" : " "}] ${st.name}站（${line.name}）— 重点：${st.highlight.title} | 美食：${st.foods[0].name}`;
+        });
+        const text = `【我的天津地铁旅行攻略清单】\n${linesText.join("\n")}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast("行程文本已复制到剪贴板 ✓");
+          }).catch(() => {
+            showToast("当前环境暂不支持自动复制");
+          });
+        } else {
+          showToast("当前环境暂不支持自动复制");
+        }
+        return;
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (state.searchQuery.trim()) clearBtn.classList.remove("hidden");
+      else clearBtn.classList.add("hidden");
+      renderSearchResults();
+    });
+
+    render();
+  
+
+    // Theme Management (Light/Dark)
+    const THEME_KEY = "tj_metro_theme_v1";
+    function getPreferredTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark") return saved;
+      } catch (e) {}
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0d1117" : "#f5f7fb");
+      const iconEl = document.getElementById("themeIcon");
+      if (iconEl) iconEl.textContent = theme === "dark" ? "☀️" : "🌙";
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.setAttribute("aria-label", theme === "dark" ? "切换为浅色模式" : "切换为深色模式");
+    }
+    applyTheme(getPreferredTheme());
+    const themeBtnEl = document.getElementById("themeToggleBtn");
+    if (themeBtnEl) {
+      themeBtnEl.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        const next = current === "dark" ? "light" : "dark";
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        applyTheme(next);
+      });
+    }
+
+  </script>
+</body>
+</html>
